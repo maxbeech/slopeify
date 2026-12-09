@@ -2996,6 +2996,109 @@ Only with support. In the engine's model, a timber wall at 3 ft fails the slidin
 
 Above 4 ft, or with any surcharge behind the wall, the IRC and most local codes call for an engineered design. Below that, the requirement depends on your jurisdiction, so confirm with your local building department before you dig.`,
   },
+  {
+    slug: "how-much-gravel-for-a-retaining-wall",
+    keyword: "how much gravel for retaining wall",
+    title: "How Much Gravel for a Retaining Wall? Base Stone and Drain Rock Explained",
+    description:
+      "How much gravel a retaining wall needs for its leveling pad and drain zone, with the cubic-yard arithmetic and a worked 20 ft, 4 ft-high block wall from Slopeify's takeoff.",
+    date: "2026-12-09",
+    readMins: 8,
+    image: "/blog/retaining-wall-drainage.jpg",
+    imageCredit: "Photo by D Goug / Pexels",
+    body: `A retaining wall uses gravel in two places that people tend to lump together. A layer of compacted crushed stone sits under the first course of blocks, the leveling pad. A column of clean drain rock sits behind the wall, the drain zone, which carries water down to the pipe at the base before it can build up pressure against the face. Both have to be ordered in cubic yards before the work starts, and both are easy to undercount, because each quantity looks small and the mistake only shows up when the crew runs out on a Saturday.
+
+This guide works through the arithmetic for both, then runs a real example through the takeoff inside Slopeify's design engine: a 20-ft-long, 4-ft-high segmental block wall on sand backfill.
+
+## Key takeaways
+
+- The leveling pad is about 6 inches of compacted crushed stone, a little wider than the base of the wall.
+- The drain zone is a column about 1 ft wide, running the full height of the wall. It is the larger of the two gravel orders.
+- Convert cubic feet to cubic yards by dividing by 27. Round up to whole yards, because that is how suppliers sell it.
+- For a 20-ft, 4-ft-high wall the engine orders 1 cu yd of leveling pad and 3 cu yd of drain stone, about $275 for the two gravel lines at California pricing.
+
+## Two gravel jobs, two different shapes
+
+The leveling pad is a bed. Every block above it inherits whatever unevenness it has, so it needs to be firm, compacted and level before the first course goes down. The engine assumes 6 inches of compacted crushed stone and makes the pad a little wider than the base of the wall, so it supports the toe of the lowest course as well as the heel.
+
+The drain zone is a column, and it does a different job. Water that gets into the backfill has to find a route to the perforated pipe at the bottom of the wall, so the rock behind the face must be open and clean. Our [drainage guide](/blog/retaining-wall-drainage) covers why what sits behind the wall matters more than the wall itself. For sizing, the engine assumes a 1-ft-wide column with a 4-inch perforated pipe at its base, and filter fabric wrapping the zone so fines from the backfill do not wash into the rock.
+
+The same logic appears in the design literature. Where backfill cannot drain, the lateral load on a wall rises toward full hydrostatic pressure, and the NCMA guidance on segmental walls treats the drainage aggregate as the element that keeps that water from building up in the first place ([NCMA segmental retaining wall best practices](https://www.mutualmaterials.com/wp-content/uploads/2021/08/NCMA-SRW-Best-Practices.pdf)). Iowa DOT's bridge design manual makes the related point that where backfill cannot be drained, full hydrostatic pressure has to be added to the earth pressure ([Iowa DOT bridge design manual](https://iowadot.gov/media/4669/download)).
+
+## The arithmetic
+
+Volume is length times width times depth, in feet, divided by 27 to get cubic yards.
+
+- **Leveling pad:** (base width + 0.5 ft) × 0.5 ft × wall length ÷ 27
+- **Drain zone:** 1 ft × wall height × wall length ÷ 27
+- **Drain pipe:** wall length × 1.1, a 10 per cent allowance on the pipe run
+- **Filter fabric:** (wall height + 2 ft) × wall length, to wrap the drain zone
+
+Two things are worth knowing about the engine's numbers. First, it rounds each gravel line up to a whole cubic yard, so a 2.96-yard requirement becomes 3 yards on the order. Second, it adds no separate waste allowance to the gravel. Some online calculators add 10 to 20 per cent for compaction and settling, and a supplier who sells by weight will want a density figure rather than your volume, so confirm the unit before you order.
+
+## Worked example: 20 ft long, 4 ft high
+
+The inputs are a standard segmental block (8 inches high by 18 inches wide, one square foot of face each), sand backfill on a sand foundation, level ground, no surcharge and the engine's California cost index of 1.28. The engine sizes the base at 2 ft wide, so the pad is 2.5 ft wide.
+
+**Leveling pad:** 2.5 × 0.5 × 20 = 25 cu ft, which is 0.93 cu yd. The order is 1 cu yd.
+
+**Drain zone:** 1 × 4 × 20 = 80 cu ft, which is 2.96 cu yd. The order is 3 cu yd.
+
+The full takeoff for that wall is below. The gravel lines are the two rows in the middle, and the rest of the table is what goes with them.
+
+| Item | Quantity | Unit | Engine cost |
+|---|---|---|---|
+| Retaining wall blocks | 84 | blocks | $699 |
+| Cap blocks | 21 | caps | $215 |
+| Construction adhesive | 4 | tubes | $46 |
+| Crushed-stone leveling pad | 1 | cu yd | $64 |
+| Drainage stone (¾" clean) | 3 | cu yd | $211 |
+| Perforated drain pipe (4") | 22 | ft | $49 |
+| Filter fabric | 120 | sq ft | $61 |
+
+The drain stone line is $55 per cubic yard at the engine's unit rate, multiplied by the 1.28 cost index and the 3 yards ordered, which comes to $211. The leveling pad is a single yard at the same rate, so $64.
+
+The same drain line shows how rounding behaves across heights. At 3 ft high the drain zone is 60 cubic feet, or 2.22 cubic yards, and still orders 3 yards. It only steps up when the wall gets taller. At 4.5 ft the drain zone is 3.33 cubic yards and the order becomes 4. So for a 20-ft run, the drain-stone line is 3 yards for any wall from roughly 2.7 ft to 4.05 ft high. Walls that sit just above a step deserve a second look at the numbers before you order.
+
+## Why the drain rock matters more than the pad
+
+The pad is cheap, and it is easy to see when it is wrong. The drain rock is the line that protects the design. Our [repair guide](/blog/retaining-wall-repair) runs a 25-ft, 4-ft-high sand wall with working drainage and then with the drains failed. With the drains working, the sliding factor is 2.2 against a required 1.5. With them failed, it falls to 0.98. The rock is a few hundred dollars of the job, and it is the difference between a wall that holds as a gravity structure and one that needs geogrid.
+
+This is why the drain zone should be laid as the backfill goes in, not left to the end. Fill it in lifts, keep the rock clean, and check that the pipe outlets are clear before the backfill covers them.
+
+## What to check before you order
+
+- **Measure the length along the face of the wall**, not the straight line between the ends if the wall curves. Add the returns at each end.
+- **Measure the height from the top of the leveling pad** to the top of the highest course, then add the cap separately.
+- **Ask whether the drain rock is sold by the yard or the ton.** Confirm the density figure if it is by weight.
+- **Specify clean, angular crushed stone for the drain zone.** Rounded pea gravel packs together and drains poorly. Stone sized around ¾ inch, often sold as #57, is the usual choice.
+- **Order the cap blocks and block count separately.** Our [block count guide](/blog/how-many-retaining-wall-blocks) covers the face-area method.
+- **Check the soil behind the wall.** Clay backfill changes the drainage requirement, and our [soil and backfill guide](/blog/retaining-wall-soil-and-backfill) explains how.
+
+If you are building the wall from the ground up, the [step-by-step build guide](/blog/how-to-build-a-retaining-wall) shows where each gravel layer goes in the sequence. The [footing depth guide](/blog/retaining-wall-footing-depth) covers what sits below the pad, which is a separate question from how much gravel to order.
+
+## FAQs
+
+### How much gravel goes under a retaining wall?
+
+The leveling pad is usually about 6 inches of compacted crushed stone, a little wider than the base of the wall. For a 20-ft wall with a 2-ft base, that comes to about 1 cubic yard. Compact it in lifts rather than dumping it all at once, and check that it is level before the first course goes down.
+
+### How wide should the drain rock be behind a retaining wall?
+
+The engine assumes 1 ft, running the full height of the wall. Some installation guides call for a wider column, and taller walls usually need more. Check the product's installation guide or your engineer's drawing before you order, because the drain zone is the one gravel line that cannot be skimped.
+
+### Should I order extra gravel?
+
+Yes, a small margin is sensible. Rounding each line up to whole cubic yards gives you some of that already. Some calculators add 10 to 20 per cent on top for compaction and settling, which is a reasonable buffer if the backfill is loose or the site is uneven.
+
+### Can one load of gravel cover both the pad and the drain zone?
+
+It can, if the supplier stocks clean crushed stone that suits both jobs. The pad is compacted, and the drain zone needs to stay open and clean. Order the two quantities separately in your takeoff even if they arrive on one truck, so you can see whether the drain rock ran short.
+
+### Does the cost of gravel change much with the wall?
+
+For a 20-ft, 4-ft-high block wall, the two gravel lines come to about $275 of an engine materials total of $1,345, roughly a fifth of it. The wall face, the blocks and the cap cost more. The gravel is cheap enough that it should never be the item you cut to save money.`,
+  },
 ];
 
 POSTS.push(...WEEK2_POSTS);
