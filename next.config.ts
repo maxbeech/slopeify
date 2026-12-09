@@ -1,10 +1,15 @@
 import { withSentryConfig } from "@sentry/nextjs";
 import type { NextConfig } from "next";
+import { CONTENT_REDIRECTS } from "./lib/content-redirects";
 
 /** Paths whose URL carries the Stripe session id that unlocks the paid report. */
 export const NO_REFERRER_PATHS = ["/report", "/api/report/:path*"];
 
 const nextConfig: NextConfig = {
+  // Retired guides answer with a permanent 301 to the page that replaced them.
+  async redirects() {
+    return CONTENT_REDIRECTS.map((r) => ({ source: r.source, destination: r.destination, statusCode: 301 }));
+  },
   // Send no Referer from these pages, so the session id in their URL never leaves
   // for a script, font or link host. The page also sets the meta tag, and the PDF
   // route sets the header itself; this covers every response on those paths.

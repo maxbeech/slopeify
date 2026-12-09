@@ -13,6 +13,8 @@ export interface CalcVariant {
   presetWallType?: string;
   intro: string;
   bullets: string[];
+  /** Optional plain-language method shown under the calculator, one point per entry. */
+  method?: string[];
 }
 
 export const CALCULATORS: CalcVariant[] = [
@@ -47,6 +49,15 @@ export const CALCULATORS: CalcVariant[] = [
       "Leveling pad + drainage stone in cubic yards",
       "Perforated pipe and filter fabric",
       "Geogrid when the wall needs reinforcement",
+    ],
+    // Merged from the retired "how many retaining wall blocks" guide (2026-12-09).
+    method: [
+      "Blocks ≈ wall length (ft) × wall height (ft), divided by the face area of one block, plus about 5% to 10% for cuts, breakage and waste.",
+      "A standard segmental unit faces about 1 sq ft (8 in high × 18 in wide). A 30 ft × 4 ft wall therefore needs roughly 120 blocks plus waste. If your block is a different size, divide by its own face area.",
+      "Cap blocks are counted separately: budget one cap per linear foot of wall for 12-inch caps.",
+      "Leveling pad and drain rock are measured in cubic yards, not blocks.",
+      "Corners, curves and steps in grade use more block than a straight run.",
+      "Confirm your unit's face dimensions before ordering, because sizes vary enough between manufacturers to change the count by 15% to 20%.",
     ],
   },
   {

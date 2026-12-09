@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-12-09: Content lifecycle pass (consolidate and correct)
+
+### Changed
+- **Block-count guide consolidated into the blocks calculator.** `/blog/how-many-retaining-wall-blocks` is retired and 301s to `/calculators/retaining-wall-blocks-calculator`, where its face-area method now appears under "How the count works" (the calculator's `method` field, shown only when set). The post's internal links point at the calculator. The post drops out of the sitemap and `llms.txt` because both are built from `POSTS`.
+- **How-to-build guide corrected.** Removed an unattributed "engineering advisors" quote (the same defect the 2026-10-21 permit refresh removed) and the NCMA resource links, which now redirect to an unrelated homepage. The backfill lift advice (6-8 inch lifts) is kept without an NCMA attribution it could not be checked against. Visible date unchanged: these were corrections, not a substantive refresh.
+
+### Added
+- `lib/content-redirects.ts`: permanent redirect data, wired into `next.config.ts` `redirects()` with status 301.
+- `test/content-lifecycle.test.mts`, run by `npm test`.
+
+### Known, not changed
+- Other guides still cite `ncma.org/resource/...` links that redirect to a non-matching homepage. Fix needs a source check per link.
+
 ## 2026-11-06: active return measurement
 
 - Record first measured visits and intentional returns using the shared three-hour, seven-day browser contract.

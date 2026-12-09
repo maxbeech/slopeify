@@ -52,6 +52,15 @@ export default async function CalcPage({ params }: { params: Promise<{ slug: str
         />
       </div>
 
+      {c.method && c.method.length > 0 && (
+        <section className="mt-10" data-testid="calc-method">
+          <h2 className="text-lg font-bold text-slate-900">How the count works</h2>
+          <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-slate-600">
+            {c.method.map((m) => <li key={m}>{m}</li>)}
+          </ul>
+        </section>
+      )}
+
       <section className="mt-10">
         <h2 className="text-lg font-bold text-slate-900">Other calculators</h2>
         <div className="mt-3 flex flex-wrap gap-2">

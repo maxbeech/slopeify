@@ -520,7 +520,7 @@ Poured concrete, particularly an engineered cantilever design, offers the highes
 
 - **Bury the first course**: at least 10% of the wall's exposed height, or one full block, whichever is bigger.
 - A dead-level **6-inch compacted crushed stone leveling pad** is the single biggest predictor of a straight wall years later.
-- Compact backfill in **6-8 inch lifts** behind the wall — that's the standard [NCMA](https://ncma.org/resource/guide-to-segmental-retaining-walls/) recommendation, not a rough guess.
+- Compact backfill in **6-8 inch lifts** behind the wall, as you go rather than all at the end.
 - Most US jurisdictions exempt walls under **4 ft** (measured footing to top) from a permit, unless the wall carries a surcharge — check your local rules before you dig.
 - Geogrid isn't optional once height, slope or surcharge load cross a threshold — run the [calculator](/) to see if your wall needs it.
 - A weekend, two people and a rented plate compactor will get most 20-30 ft garden walls done — see the FAQs below for the full time and cost picture.
@@ -563,8 +563,6 @@ A common mistake here is digging the trench too narrow, then trying to "make it 
 
 Place 6 inches of crushed, compactible stone (not smooth pea gravel, which won't lock together) into the trench and compact it in one or two passes with a plate compactor, checking level constantly as you go — front to back and along the run. This is the step that decides whether your wall is straight in year one and still straight in year thirty, because every block above sits on whatever angle you set here.
 
-> "Getting the base right is 90% of getting the wall right — everything you do above ground is just repeating whatever the base course tells it to do." — Slopeify's engineering advisors
-
 Work in thin lifts rather than dumping the full 6 inches and compacting once. Two passes of 3 inches compact far more evenly than one pass of 6, especially with a small rented plate compactor rather than a full-size roller. Screed the top flat with a straight board resting on stakes set to your target depth, then compact again. If you find a low spot after compacting, add stone and re-tamp it — don't just eyeball it level and hope. A pad that's out of level by even half an inch over 10 ft will show as a visible lean by the third or fourth course.
 
 ## 4. Set the base course
@@ -577,7 +575,7 @@ One homeowner we heard about set an entire 24-ft base course in an afternoon, ch
 
 Stack each course with the running-bond offset (joints staggered, not stacked in a column) and let the block's built-in lip or pin set your batter — the slight backward lean that gives the wall stability. As you add each course, build the drainage system alongside it rather than as an afterthought: place clean drain rock behind the blocks, run the perforated pipe at the base out to daylight or a drain, and wrap the stone zone in filter fabric so soil doesn't clog it over time. For the reasoning behind why this is non-negotiable, see [why walls fail without proper drainage](/blog/retaining-wall-drainage) — hydrostatic pressure behind a wall is one of the most common causes of collapse, and it's entirely preventable.
 
-Compact backfill in 6-8 inch lifts as you go, not all at once at the end — this matches the [NCMA's](https://ncma.org/resource/guide-to-segmental-retaining-walls/) documented best practice and keeps compaction energy from pushing the wall face forward. Keep heavy equipment at least 3 ft back from the wall face and use a hand tamper close in. Add geogrid layers at whatever height and spacing the calculator specifies — this isn't a "nice to have" for taller walls; see [when you actually need geogrid](/blog/when-do-you-need-geogrid) if you're unsure whether yours qualifies. Skipping a required layer is one of the most expensive mistakes to fix after the fact, since it usually means tearing the wall back down.
+Compact backfill in 6-8 inch lifts as you go, not all at once at the end, so the compaction energy does not push the wall face forward. Keep heavy equipment at least 3 ft back from the wall face and use a hand tamper close in. Add geogrid layers at whatever height and spacing the calculator specifies — this isn't a "nice to have" for taller walls; see [when you actually need geogrid](/blog/when-do-you-need-geogrid) if you're unsure whether yours qualifies. Skipping a required layer is one of the most expensive mistakes to fix after the fact, since it usually means tearing the wall back down.
 
 ## 6. Cap it
 
@@ -836,156 +834,6 @@ Yes, indirectly. Weaker bearing soil, like silt or clay at around 1,500 psf, usu
 ### How much does poor backfill actually cost you on a wall design?
 
 It can add up fast. Doubling the design pressure by using clayey backfill instead of clean gravel often means a thicker wall, a wider footing, and sometimes geogrid reinforcement that wouldn't otherwise be needed, on top of the ongoing risk of water pressure building up behind the wall.`,
-  },
-  {
-    slug: "how-many-retaining-wall-blocks",
-    keyword: "how many retaining wall blocks do i need",
-    title: "How Many Retaining Wall Blocks Do I Need?",
-    description:
-      "Work out your exact block, cap, and base stone quantities with a simple length x height formula and a full worked example.",
-    date: "2026-06-07",
-    readMins: 9,
-    image: "/blog/how-many-retaining-wall-blocks.jpg",
-    imageCredit: "Photo by Maarten Ceulemans / Pexels",
-    body: `Standing in the aisle at the landscape supply yard, calculator app open, trying to work out how many retaining wall blocks you actually need for a wall you've only measured with a tape and a bit of guesswork — that's a rough spot to be in. Order too few and you're back for a second delivery, paying a second delivery fee and hoping the dye lot matches. Order too many and you've paid for block that sits behind the shed for a decade. The good news is the maths behind block counts is genuinely simple: it's mostly length times height, with a few adjustments for caps, waste, and base material. This guide walks through the exact method, a full worked example, and the base stone and drainage quantities most people forget until the truck's already left.
-
-## Key takeaways
-
-- Blocks needed ≈ **wall length (ft) × wall height (ft)**, divided by the block's face area, plus roughly 5% for cuts and breakage.
-- A standard SRW unit faces about **1 sq ft** (8 in high × 18 in wide), so a 30-ft × 4-ft wall needs roughly 120 blocks plus waste.
-- Cap blocks are counted separately: budget **one cap per linear foot** of wall for 12-in caps, not by face area.
-- Leveling pad and drain rock are measured in **cubic yards**, not blocks — get these wrong and the wall settles or holds water.
-- Add 5-10% extra for waste; corners, curves, and steps in grade all chew through more block than a straight run.
-- Always confirm your exact unit's face dimensions before ordering — sizes vary enough between manufacturers to throw off a count by 15-20%.
-
-## The block math, explained
-
-Counting block is mostly about **wall-face area** (length × height). Once you know the area of the wall face and the area of one block face, it's just division.
-
-A common SRW unit faces about **1 square foot** (8" high × 18" wide). So:
-
-> **Blocks ≈ length × height (in feet), plus ~5% for cuts and breakage.**
-
-A 30-ft × 4-ft wall ≈ 120 blocks + waste. If your block is a different size, divide the face area by that block's face area instead.
-
-This works because block courses are running-bond — each row is offset by a half-block, so the maths averages out over the length of the wall even with the odd cut piece at the ends. It doesn't need to be exact to the block; it needs to be close enough that you don't run short mid-course.
-
-### Why area, not "rows times length"
-
-You could count rows (height ÷ block height) and multiply by blocks-per-row (length ÷ block width), and you'll land in the same place. The area shortcut is just faster when you're pricing multiple wall options, which is exactly what [Slopeify's retaining wall design calculator](/) does automatically once you punch in your dimensions.
-
-## Worked example: a 25-ft × 3-ft wall
-
-Let's run actual numbers instead of a round one. Say you're building a wall **25 ft long and 3 ft tall**, using a standard 1-sq-ft-face block.
-
-| Item | Calculation | Quantity |
-|---|---|---|
-| Wall face area | 25 ft × 3 ft | 75 sq ft |
-| Blocks (before waste) | 75 sq ft ÷ 1 sq ft/block | 75 blocks |
-| Waste allowance | 75 × 5% | ~4 blocks |
-| **Total blocks to order** | 75 + 4 | **~79 blocks** |
-| Cap blocks | 25 ft ÷ 1 ft/cap | **25 caps** |
-
-Round up to full units — nobody sells three-quarters of a block — and most suppliers sell by the pallet anyway, so you'll likely round to the nearest full or half pallet regardless.
-
-## Caps: the row everyone forgets
-
-One row of cap blocks along the top: **caps ≈ wall length** (in feet) for ~12" caps. It's easy to price out the wall block and forget this line entirely, because caps are usually a different SKU and sometimes a different colour.
-
-Caps aren't optional. They shed water off the top course, hide the hollow cores of the block below, and give you a flat, walkable edge instead of an exposed lip. Skip them and rain gets straight into the wall's core and backfill, which is one of the more common paths to frost heave and bulging faces.
-
-## Common block sizes on the market
-
-Segmental retaining wall (SRW) units aren't standardised across manufacturers, which is exactly why the "divide by face area" method matters more than memorising a single number.
-
-| Block type | Typical face size | Approx. face area |
-|---|---|---|
-| Standard SRW unit | 8 in H × 18 in W | ~1 sq ft |
-| Compact/garden unit | 6 in H × 12-16 in W | ~0.5-0.7 sq ft |
-| Large-format block | 8 in H × 16-18 in W, deeper base | ~1-1.1 sq ft |
-| "Big block" / large gravity unit | 18-24 in H × 18-24 in W | 2.5-4 sq ft |
-
-The [National Concrete Masonry Association](https://www.masonryandhardscapes.org/resource/srw-man-001/) publishes the design manual most SRW systems are engineered against, and it's worth a skim if you're building anything past a garden edge — unit sizing, setback, and embedment all interact once a wall gets tall.
-
-## Base stone and drain rock
-
-Blocks get the attention, but the base and the drainage zone behind the wall are what keep it standing. Get these numbers from cubic feet into cubic yards (÷27) so your quarry or supplier can quote and deliver correctly.
-
-- **Leveling pad:** (base width + 0.5 ft) × 0.5 ft deep × length ÷ 27 = cubic yards.
-- **Drain rock:** 1 ft wide × wall height × length ÷ 27 = cubic yards.
-
-For our 25-ft × 3-ft example, assuming a 1.5-ft-wide base course:
-
-- Leveling pad: (1.5 + 0.5) × 0.5 × 25 ÷ 27 = **~0.9 cu yd**
-- Drain rock: 1 × 3 × 25 ÷ 27 = **~2.8 cu yd**
-
-Both of these are typically ordered as crushed, angular, well-draining stone (¾"-minus clean crush is common), not rounded pea gravel, which compacts poorly and drains worse. Soil type matters here too — heavy clay soils need more drainage volume and possibly a wider gravel zone than free-draining sandy soils, which you can check for your site on the [USDA NRCS Web Soil Survey](https://websoilsurvey.nrcs.usda.gov/).
-
-> "Poor or improperly designed drainage is the most common cause of retaining wall movement and failure." — National Concrete Masonry Association, Segmental Retaining Walls Best Practices Guide
-
-If drainage is the part of this project that worries you most, it's worth reading through [Slopeify's guide to retaining wall drainage](/blog/retaining-wall-drainage) before you finalise quantities — it covers pipe sizing and outlet placement in more depth than a materials takeoff can.
-
-## Waste factor: why 5% (or more) isn't just padding
-
-A flat 5% waste allowance covers the ordinary cuts you make ending a course, stepping around a corner, or trimming a block to fit a curve. But 5% is a floor, not a ceiling.
-
-Bump it up toward 8-10% if your wall has:
-
-- Multiple 90-degree corners or a curved footprint
-- Steps in the wall height to follow sloped grade
-- A mix of colours or textures that limits which offcuts you can reuse
-- Any chance the crew is inexperienced with SRW installation, since more mistakes mean more scrapped block
-
-Ordering short is the more expensive mistake of the two. A second delivery often means a minimum-order fee, a shipping delay of days to weeks, and — worse — a real risk the new pallet is from a different production run with a slightly different shade. Concrete colour varies batch to batch, and most suppliers won't guarantee a match once the original run is sold out.
-
-## Full materials takeoff example
-
-Pulling every quantity together for the same 25-ft × 3-ft wall gives you a shopping list you can hand straight to a supplier or contractor for pricing.
-
-| Material | Quantity |
-|---|---|
-| Wall blocks (incl. 5% waste) | ~79 units |
-| Cap blocks | 25 units |
-| Leveling pad base stone | ~0.9 cu yd |
-| Drain rock | ~2.8 cu yd |
-| Perforated drain pipe | ~25 lin ft |
-| Filter fabric (height + 2 ft × length) | 5 ft × 25 ft roll |
-| Construction adhesive | 2-3 tubes for cap course |
-| Geogrid (if reinforced) | Per engineered design |
-
-That last line matters more than it looks. Any wall tall enough, or holding back a slope steep enough, to need geogrid reinforcement is also tall enough to trigger a permit in most jurisdictions — many US building departments require a permit and engineered plans once a retaining wall exceeds 4 ft measured from the footing, per the [2024 International Residential Code](https://codes.iccsafe.org/s/IRC2024P2/part-iii-building-planning-and-construction/IRC2024P2-Pt03-Ch04-SecR404.4). If your project is anywhere near that threshold, get the design checked before you order block, not after.
-
-Common ordering mistakes worth flagging before you check out:
-
-- **Forgetting caps entirely** — they're a separate line item and separate SKU almost everywhere. Fix: add them to the takeoff first, not last.
-- **Not accounting for waste** — ordering the bare minimum leaves nothing for cuts. Fix: always add 5-10%.
-- **Ignoring base and drain rock volumes** — a beautiful block wall on a poorly built base will still lean or heave. Fix: quote gravel in cubic yards alongside the block count.
-- **Assuming block size without checking** — a "standard" block from one manufacturer can be 15-20% larger or smaller in face area than another's. Fix: measure or check the spec sheet before dividing.
-- **Skipping the permit check on taller walls** — this can halt a project mid-build. Fix: check your local threshold and, if you're close to it, loop in an engineer via [Slopeify's find-a-pro directory](/find-a-pro) early.
-
-If you want the whole process handled for you, the [wall design calculator](/) and the dedicated [retaining wall blocks calculator](/calculators/retaining-wall-blocks-calculator) both print this exact takeoff — blocks, caps, base stone, drain rock, and a materials cost — for your specific dimensions in a few clicks. Pair it with the [cost calculator](/calculators/retaining-wall-cost-calculator) if you're pricing labour too, and if you're not sure whether block is even the right system for your slope, [Slopeify's segmental retaining wall design guide](/blog/segmental-retaining-wall-blocks) is a good next stop before you commit to an order.
-
-## FAQs
-
-### How many retaining wall blocks do I need for a 20-ft wall?
-
-It depends on height as well as length. For a 20-ft × 3-ft wall using a standard 1-sq-ft-face block, that's 60 sq ft of face, or about 60 blocks, plus 5% waste — roughly 63 blocks — and 20 cap units.
-
-### Do I count blocks by area or by counting rows?
-
-Either works and gives the same answer. Area (length × height ÷ block face area) is faster for quick estimates; counting rows (height ÷ block height, times length ÷ block width) is useful if you want to sanity-check the exact course count on site.
-
-### How much extra should I order for waste?
-
-5% is the standard baseline for a simple straight wall. Push it to 8-10% for walls with corners, curves, colour blends, or an inexperienced crew.
-
-### Do cap blocks count the same way as wall blocks?
-
-No. Caps run along the top in a single row, so you count them by linear foot of wall (roughly one cap per foot for 12-in caps), not by wall-face area like the main blocks.
-
-### What if my retaining wall needs geogrid or a permit?
-
-Geogrid reinforcement is typically required once a wall passes a certain height or holds back a surcharge like a slope or driveway, and many US jurisdictions require a permit and engineered plans past 4 ft in height. Check with your local building department and consider getting a design reviewed through a [licensed local pro](/find-a-pro) before finalising your order.`,
   },
   {
     slug: "gravity-vs-cantilever-retaining-walls",
@@ -2094,7 +1942,7 @@ You can run your own numbers, block size included, through the [segmental block 
 
 ## Gravity walls vs mechanically stabilized earth (MSE)
 
-This is the conceptual split that matters most, and it's worth separating from the block-counting question entirely (our [block-quantity guide](/blog/how-many-retaining-wall-blocks) covers the maths of ordering material).
+This is the conceptual split that matters most, and it's worth separating from the block-counting question entirely (our [block-quantity calculator](/calculators/retaining-wall-blocks-calculator) covers the maths of ordering material).
 
 A **gravity SRW** relies purely on the mass and batter of the blocks themselves. No geogrid, no connection to the soil behind — just weight, friction and lean. It's simple, fast to build, and it's what most retaining walls under about 3.5–4 ft actually are.
 
@@ -3174,7 +3022,7 @@ This is why the drain zone should be laid as the backfill goes in, not left to t
 - **Measure the height from the top of the leveling pad** to the top of the highest course, then add the cap separately.
 - **Ask whether the drain rock is sold by the yard or the ton.** Confirm the density figure if it is by weight.
 - **Specify clean, angular crushed stone for the drain zone.** Rounded pea gravel packs together and drains poorly. Stone sized around ¾ inch, often sold as #57, is the usual choice.
-- **Order the cap blocks and block count separately.** Our [block count guide](/blog/how-many-retaining-wall-blocks) covers the face-area method.
+- **Order the cap blocks and block count separately.** Our [block count calculator](/calculators/retaining-wall-blocks-calculator) covers the face-area method.
 - **Check the soil behind the wall.** Clay backfill changes the drainage requirement, and our [soil and backfill guide](/blog/retaining-wall-soil-and-backfill) explains how.
 
 If you are building the wall from the ground up, the [step-by-step build guide](/blog/how-to-build-a-retaining-wall) shows where each gravel layer goes in the sequence. The [footing depth guide](/blog/retaining-wall-footing-depth) covers what sits below the pad, which is a separate question from how much gravel to order.
