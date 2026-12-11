@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { CALCULATORS } from "@/lib/calculators";
-import { POSTS } from "@/lib/posts";
+import { POST_CLUSTERS, guidesBySlugs } from "@/lib/post-clusters";
 
 export const metadata = {
   title: "Retaining Wall Calculators",
@@ -26,11 +26,18 @@ export default function CalculatorsIndex() {
       </div>
       <section className="mt-12">
         <h2 className="text-xl font-bold text-slate-900">Guides behind the numbers</h2>
-        <ul className="mt-3 grid gap-2 text-sm sm:grid-cols-2">
-          {POSTS.slice(0, 8).map((p) => (
-            <li key={p.slug}><Link href={`/blog/${p.slug}`} className="text-emerald-700 hover:underline">{p.title}</Link></li>
+        <div className="mt-4 grid gap-6 sm:grid-cols-2">
+          {POST_CLUSTERS.map((c) => (
+            <div key={c.id}>
+              <h3 className="text-sm font-semibold text-slate-900">{c.label}</h3>
+              <ul className="mt-2 space-y-1 text-sm">
+                {guidesBySlugs(c.posts.slice(0, 4)).map((p) => (
+                  <li key={p.slug}><Link href={`/blog/${p.slug}`} className="text-emerald-700 hover:underline">{p.title}</Link></li>
+                ))}
+              </ul>
+            </div>
           ))}
-        </ul>
+        </div>
         <p className="mt-3 text-sm text-slate-500"><Link href="/blog" className="text-emerald-700 hover:underline">All retaining wall guides</Link></p>
       </section>
     </div>

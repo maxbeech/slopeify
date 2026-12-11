@@ -17,9 +17,9 @@ export const POSTS: Post[] = [
   {
     slug: "how-much-does-a-retaining-wall-cost",
     keyword: "how much does a retaining wall cost",
-    title: "How Much Does a Retaining Wall Cost in 2026?",
+    title: "How Much Does a Retaining Wall Cost? 2026 Prices by Material",
     description:
-      "Retaining wall costs by material, height, and region, real project example, and how to get your exact price with our free calculator.",
+      "Retaining wall costs by material, height and region, a real project example, and how to get your exact price with our free calculator.",
     date: "2026-06-14",
     readMins: 8,
     image: "/blog/how-much-does-a-retaining-wall-cost.jpg",
@@ -509,9 +509,9 @@ Want the full picture beyond these four materials? Our [types of retaining walls
   {
     slug: "how-to-build-a-retaining-wall",
     keyword: "how to build a retaining wall",
-    title: "How to Build a Retaining Wall (Block), Step by Step",
+    title: "How to Build a Block Retaining Wall: Steps and Drainage",
     description:
-      "Build a segmental block retaining wall that lasts decades: step-by-step instructions, quantities and drainage tips from our free calculator.",
+      "Build a segmental block retaining wall that lasts decades: how to lay the base and blocks, work out quantities and get drainage right.",
     date: "2026-06-10",
     readMins: 9,
     image: "/blog/how-to-build-a-retaining-wall.jpg",
@@ -612,9 +612,9 @@ Not always — short walls with good soil and no surcharge often don't need it. 
   {
     slug: "when-do-you-need-geogrid",
     keyword: "when do you need geogrid",
-    title: "When Does a Retaining Wall Need Geogrid Reinforcement?",
+    title: "When Does a Retaining Wall Need Geogrid? Rules and Sizing",
     description:
-      "Find out exactly when your retaining wall needs geogrid reinforcement, how it's sized, and what it costs — check your wall for free.",
+      "When a retaining wall needs geogrid, how much reinforcement to plan for, which grades to buy, and a worked example. Check your own wall free.",
     date: "2026-10-15",
     readMins: 8,
     image: "/blog/when-do-you-need-geogrid.jpg",
@@ -722,9 +722,9 @@ Expect roughly 10-20% more than an equivalent unreinforced wall, covering the gr
   {
     slug: "retaining-wall-soil-and-backfill",
     keyword: "retaining wall backfill",
-    title: "Retaining Wall Soil and Backfill: What Actually Matters",
+    title: "Retaining Wall Backfill: Soil Types and Pressure Numbers",
     description:
-      "Backfill pushes, foundation soil holds. See IBC pressure and bearing numbers by soil type, then check your wall free with Slopeify.",
+      "Retaining wall backfill pushes, foundation soil holds. IBC pressure and bearing numbers by soil type, then check your wall free with Slopeify.",
     date: "2026-06-08",
     readMins: 9,
     image: "/blog/retaining-wall-soil-and-backfill.jpg",
@@ -1187,9 +1187,9 @@ For low walls under about 3–4 ft with no surcharge and stable soil, many homeo
   {
     slug: "terraced-retaining-walls",
     keyword: "terraced retaining wall",
-    title: "Terraced Retaining Walls: Two Short Walls vs. One Tall Wall",
+    title: "Terraced Retaining Walls: When Two Short Beat One Tall",
     description:
-      "Learn when terracing beats one tall wall, the spacing rule, drainage, and planting tips. Try Slopeify's free calculator.",
+      "When terraced retaining walls beat one tall wall: the spacing rule, drainage and planting tips. Try Slopeify's free calculator.",
     date: "2026-06-04",
     readMins: 10,
     image: "/blog/terraced-retaining-walls.jpg",
@@ -1436,10 +1436,10 @@ Leaning usually points to a sliding or overturning issue slowly progressing, oft
 const WEEK2_POSTS: Post[] = [
   {
     slug: "retaining-wall-cost-per-linear-foot",
-    keyword: "retaining wall cost per foot",
-    title: "Retaining Wall Cost Per Linear Foot (2026 Guide)",
+    keyword: "retaining wall cost per linear foot",
+    title: "Retaining Wall Cost Per Linear Foot (2026): By Material",
     description:
-      "See real cost-per-linear-foot ranges by material and height, why height changes everything, and how to compare quotes fairly.",
+      "Real cost-per-linear-foot ranges by material and height, why height changes everything, and how to compare quotes fairly.",
     date: "2026-06-20",
     readMins: 8,
     image: "/blog/retaining-wall-cost-per-linear-foot.jpg",
@@ -1549,10 +1549,10 @@ Often, yes. Splitting a 6-ft wall into two 3-ft tiers with a planted setback bet
   },
   {
     slug: "retaining-wall-surcharge-explained",
-    keyword: "surcharge load",
-    title: "Retaining Wall Surcharge Explained",
+    keyword: "retaining wall surcharge",
+    title: "Retaining Wall Surcharge: What It Is and How It's Calculated",
     description:
-      "Driveways, sheds and parked cars all add surcharge load to a retaining wall. See how it's calculated and when it forces an engineered design.",
+      "Driveways, sheds and parked cars all add surcharge load to a retaining wall. See how it is calculated and when it forces an engineered design.",
     date: "2026-10-15",
     readMins: 9,
     image: "/blog/retaining-wall-surcharge-explained.jpg",
@@ -1675,10 +1675,10 @@ A steeper slope above the wall than the design assumed still counts as a surchar
   },
   {
     slug: "retaining-wall-footing-depth",
-    keyword: "how deep should a retaining wall footing be",
-    title: "Retaining Wall Footing Depth: The Right Number",
+    keyword: "retaining wall footing depth",
+    title: "Retaining Wall Footing Depth: How Deep Is Deep Enough?",
     description:
-      "Frost depth or bearing soil, whichever is deeper. See real depth-by-state numbers and check your wall free with our calculator.",
+      "Frost depth or bearing soil, whichever is deeper sets retaining wall footing depth. See real depth-by-state numbers and check your wall free.",
     date: "2026-06-20",
     readMins: 10,
     image: "/blog/retaining-wall-footing-depth.jpg",
@@ -1795,8 +1795,8 @@ The [calculator](/) looks up frost depth for your state automatically. You can a
   },
   {
     slug: "tiered-retaining-wall-spacing",
-    keyword: "terraced retaining wall",
-    title: "Tiered Retaining Wall Spacing: Getting It Right",
+    keyword: "tiered retaining wall",
+    title: "Tiered Retaining Wall Spacing: The 2x Height Rule",
     description:
       "The 2x-height spacing rule for tiered retaining walls, worked examples by wall height, and surcharge maths. Check your layout free.",
     date: "2026-06-20",
@@ -1917,8 +1917,8 @@ If your slope is too steep for a single wall, see our [guide to terraced retaini
   },
   {
     slug: "gravity-retaining-wall-sizing",
-    keyword: "gravity retaining wall design",
-    title: "Gravity Retaining Wall Sizing Explained",
+    keyword: "gravity retaining wall",
+    title: "Gravity Retaining Wall Design: Base Width by Height",
     description:
       "How to size a gravity retaining wall's base width by height, soil type and material density, with worked examples and a free calculator.",
     date: "2026-10-15",
@@ -2046,10 +2046,10 @@ Plenty of homeowners build gravity walls under 3–4 ft themselves, particularly
   },
   {
     slug: "segmental-retaining-wall-blocks",
-    keyword: "retaining wall blocks",
-    title: "Segmental Retaining Wall Blocks: Design Guide",
+    keyword: "segmental retaining wall",
+    title: "Segmental Retaining Walls: Blocks, Batter and Design",
     description:
-      "How segmental retaining wall blocks, batter and MSE reinforcement actually work — plus a free calculator to size your wall correctly.",
+      "How segmental retaining walls work: block types, batter, interlock and MSE reinforcement, plus a free calculator to size your wall correctly.",
     date: "2026-06-20",
     readMins: 8,
     image: "/blog/segmental-retaining-wall-blocks.jpg",
@@ -2299,10 +2299,10 @@ Yes, in most cases. Permit requirements are based on the wall's height, load and
   },
   {
     slug: "cmu-retaining-wall-design",
-    keyword: "retaining wall design",
-    title: "CMU Retaining Wall Design: When Blocks Beat SRW",
+    keyword: "cmu retaining wall",
+    title: "CMU Retaining Wall: Design, Rebar and When SRW Wins",
     description:
-      "CMU retaining wall design explained: rebar spacing, footing depth, cost per sq ft, and when SRW beats grouted block. Get the numbers right first.",
+      "CMU retaining wall design: rebar spacing, footing depth, cost per sq ft, and when a segmental wall beats grouted block. Get the numbers right first.",
     date: "2026-06-20",
     readMins: 9,
     image: "/blog/cmu-retaining-wall-design.jpg",
@@ -2520,10 +2520,10 @@ Yes, noticeably. Sloped ground concentrates surface runoff toward the base of th
   },
   {
     slug: "retaining-wall-near-foundation",
-    keyword: "retaining wall setback",
-    title: "Retaining Wall Near a House Foundation: Safe Setbacks",
+    keyword: "retaining wall next to house foundation",
+    title: "Retaining Wall Next to a House: Foundation Setbacks",
     description:
-      "How close can a retaining wall sit to your foundation? The 45-degree rule, lateral load risks, and when you need an engineer.",
+      "How close a retaining wall can sit to your foundation: the 45-degree zone, lateral load risks, drainage and when you need an engineer.",
     date: "2026-10-15",
     readMins: 9,
     image: "/blog/retaining-wall-near-foundation.jpg",
@@ -2882,7 +2882,7 @@ Yes. Timber walls rot and lose fastener strength over time in a way concrete and
     keyword: "types of retaining walls",
     title: "Types of Retaining Walls: Five Options Compared",
     description:
-      "The main types of retaining wall, how each one holds back soil, and the base widths Slopeify's engine gives for block, concrete, boulder and timber at 4 ft and 6 ft.",
+      "The main types of retaining wall, how each holds back soil, and the base widths Slopeify's engine gives for four materials at 4 ft and 6 ft.",
     date: "2026-11-10",
     readMins: 9,
     image: "/blog/gravity-vs-cantilever-retaining-walls.jpg",
@@ -2999,9 +2999,9 @@ Above 4 ft, or with any surcharge behind the wall, the IRC and most local codes 
   {
     slug: "how-much-gravel-for-a-retaining-wall",
     keyword: "how much gravel for retaining wall",
-    title: "How Much Gravel for a Retaining Wall? Base Stone and Drain Rock Explained",
+    title: "How Much Gravel for a Retaining Wall? Base and Drain Rock",
     description:
-      "How much gravel a retaining wall needs for its leveling pad and drain zone, with the cubic-yard arithmetic and a worked 20 ft, 4 ft-high block wall from Slopeify's takeoff.",
+      "How much gravel a retaining wall needs for its leveling pad and drain zone, with cubic-yard arithmetic and a worked 20 ft by 4 ft block wall.",
     date: "2026-12-09",
     readMins: 8,
     image: "/blog/retaining-wall-drainage.jpg",
@@ -3062,7 +3062,7 @@ The same drain line shows how rounding behaves across heights. At 3 ft high the 
 
 ## Why the drain rock matters more than the pad
 
-The pad is cheap, and it is easy to see when it is wrong. The drain rock is the line that protects the design. Our [repair guide](/blog/retaining-wall-repair) runs a 25-ft, 4-ft-high sand wall with working drainage and then with the drains failed. With the drains working, the sliding factor is 2.2 against a required 1.5. With them failed, it falls to 0.98. The rock is a few hundred dollars of the job, and it is the difference between a wall that holds as a gravity structure and one that needs geogrid.
+The pad is cheap, and it is easy to see when it is wrong. The drain rock is the line that protects the design. Run through Slopeify's engine, a 25-ft, 4-ft-high sand wall gives two very different answers with working drainage and with the drains failed (see our [drainage guide](/blog/retaining-wall-drainage) for why). With the drains working, the sliding factor is 2.2 against a required 1.5. With them failed, it falls to 0.98. The rock is a few hundred dollars of the job, and it is the difference between a wall that holds as a gravity structure and one that needs geogrid.
 
 This is why the drain zone should be laid as the backfill goes in, not left to the end. Fill it in lifts, keep the rock clean, and check that the pipe outlets are clear before the backfill covers them.
 

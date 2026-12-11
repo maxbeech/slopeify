@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-11: Link and keyword sweep
+
+### Changed
+- Retitled and rewrote descriptions for 14 guides and 2 calculators that rank at positions 6 to 17 with almost no clicks (surcharge, geogrid, near-foundation, footing depth, tiered, terraced, backfill, gravity, CMU, segmental, how-to-build, cost, cost per linear foot, gravel; cost and block calculators). Titles are 60 characters or fewer, descriptions 155 or fewer.
+- Corrected primary keywords on eight guides so none compete (tiered vs terraced, CMU vs engineering basics) and each uses the phrase people search.
+- Removed a link to `/blog/retaining-wall-repair`, which does not exist on this branch, from the gravel guide.
+
+### Added
+- `lib/post-clusters.ts`: six topic clusters feeding "Related guides" on each post, a topic strip on `/blog`, guide lists on each calculator and grouped guides on `/calculators`. The gravel guide no longer has zero inbound links.
+- `test/post-clusters.test.mts` (in `npm test`): real slugs, no broken guide links, no orphans, title and description lengths, unique primary keywords.
+- `docs/link-keyword-sweep-2026-12-11.md` (proposals) and sections 6 to 8 of `docs/seo_geo_content_plan.md` (Search Console data, corrections, ownership).
+
 ## 2026-11-10: Refresh gravity vs cantilever and engineering basics guides
 
 ### Changed

@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { POSTS, postBySlug } from "@/lib/posts";
+import { clusterGuides } from "@/lib/post-clusters";
 import { relatedCalculators, relatedPosts } from "@/lib/related";
 import { SITE, breadcrumbLd } from "@/lib/site";
 
@@ -315,7 +316,12 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
   ]);
 
   const { intro, sections } = splitSections(p.body);
-  const moreGuides = relatedPosts(p.slug, `${p.title} ${p.keyword}`);
+  const clustered = clusterGuides(p.slug, 5);
+  const clusteredSlugs = new Set(clustered.map((g) => g.slug));
+  const moreGuides = [
+    ...clustered,
+    ...relatedPosts(p.slug, `${p.title} ${p.keyword}`).filter((g) => !clusteredSlugs.has(g.slug)),
+  ].slice(0, 6);
   const moreCalcs = relatedCalculators(`${p.title} ${p.keyword}`);
 
   return (

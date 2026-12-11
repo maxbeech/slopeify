@@ -18,7 +18,7 @@ export interface CalcVariant {
 export const CALCULATORS: CalcVariant[] = [
   {
     slug: "retaining-wall-cost-calculator",
-    title: "Retaining Wall Cost Calculator",
+    title: "Retaining Wall Cost Calculator and Estimator by State",
     h1: "Retaining Wall Cost Calculator",
     description:
       "Estimate retaining wall cost by material, height and length, installed price range plus a DIY materials takeoff, adjusted for your state.",
@@ -34,7 +34,7 @@ export const CALCULATORS: CalcVariant[] = [
   },
   {
     slug: "retaining-wall-blocks-calculator",
-    title: "Retaining Wall Block Calculator",
+    title: "Retaining Wall Block Calculator: Blocks, Caps, Gravel",
     h1: "Retaining Wall Block Calculator",
     description:
       "How many retaining wall blocks, caps, base stone and drain rock do you need? Get a full materials takeoff for your wall.",

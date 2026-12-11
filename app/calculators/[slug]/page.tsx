@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import Calculator from "@/components/Calculator";
 import Faq from "@/components/Faq";
 import { CALCULATORS, calcBySlug } from "@/lib/calculators";
+import { guidesForCalculator } from "@/lib/post-clusters";
 import { relatedPosts } from "@/lib/related";
 import { breadcrumbLd } from "@/lib/site";
 
@@ -30,7 +31,12 @@ export default async function CalcPage({ params }: { params: Promise<{ slug: str
     { name: c.h1, path: `/calculators/${c.slug}` },
   ]);
 
-  const guides = relatedPosts("", `${c.h1} ${c.slug.replace(/-/g, " ")}`, 4);
+  const topical = guidesForCalculator(c.slug, 6);
+  const topicalSlugs = new Set(topical.map((g) => g.slug));
+  const guides = [
+    ...topical,
+    ...relatedPosts("", `${c.h1} ${c.slug.replace(/-/g, " ")}`, 4).filter((g) => !topicalSlugs.has(g.slug)),
+  ].slice(0, 7);
 
   return (
     <div>

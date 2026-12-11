@@ -4,7 +4,7 @@ Single reference for writers. Each brief earns a Google match (the **Keyword**) 
 
 **Data.** Google Ads Keyword Planner, US, average monthly searches, 12 months to September 2026. `unverified` means no Planner figure. *(KP idea)* marks a suggestion seeded from slopeify.com.
 
-**Sources.** The calculator, the 24 posts in `lib/posts.ts`, the prior plan, and named competitors (Allan Block, Versa-Lok, Keystone, SkyCiv, ClearCalcs, Angi, HomeAdvisor).
+**Sources.** The calculator, the 28 posts in `lib/posts.ts`, the prior plan, and named competitors (Allan Block, Versa-Lok, Keystone, SkyCiv, ClearCalcs, Angi, HomeAdvisor).
 
 **GEO rule.** Every page names the code it rests on (IBC 1610.1, IBC 1806.2, IRC R404.1, IBC §1807.2, IRC R403.1.4) and gives a figure, not a hedge. A cost answer needs a $/sq ft number. A permit answer needs the 4-ft line.
 
@@ -150,3 +150,56 @@ Every other researched keyword, grouped under its parent pillar. Order within ea
 - terraced retaining wall | 480 / Low
 - retaining wall base | 390 / Low
 
+
+## 6. Search Console reality check (90 days to 2026-12-11) and corrections
+
+Search Console, `sc-domain:slopeify.com`, 90 days. Keyword Planner, US, 12 months. Impressions are small, so treat each figure as a direction, not a forecast. Positions are averages.
+
+**Where the impressions are.**
+- Cost pages: the cost calculator 595 impressions (position 17, head query "retaining wall cost calculator"), the cost guide 198 (position 16 for its own question, 69 for "retaining wall cost").
+- Design guides sit at positions 6 to 13 with almost no clicks: surcharge 2,318 impressions across queries, geogrid 1,789, near-foundation 1,030, footing depth 904, tiered 696, terraced 565, backfill 497. The ranking is there; the title and snippet are not earning the click.
+- Blocks calculator 297 impressions at position 43 and "retaining wall estimator" (1,900 searches a month) at positions 49 to 64 on three pages: the estimator word was nowhere in our titles.
+- Segmental blocks guide 312 impressions at positions 69 to 92 for "segmental retaining wall" (880 a month).
+
+**Primary keywords corrected in `lib/posts.ts`.**
+
+| Post | Was | Now | Why |
+|---|---|---|---|
+| tiered-retaining-wall-spacing | terraced retaining wall (480) | tiered retaining wall (480) | The terraced guide already owns the first. Two posts were competing for one query. |
+| cmu-retaining-wall-design | retaining wall design (2,400) | cmu retaining wall (480) | The engineering-basics guide owns "retaining wall design". The CMU page shows for "cmu retaining wall detail" at position 9. |
+| gravity-retaining-wall-sizing | gravity retaining wall design (70) | gravity retaining wall (1,300) | 215 impressions at position 21 on the broader term, and 18x the volume. |
+| segmental-retaining-wall-blocks | retaining wall blocks (60,500, head) | segmental retaining wall (880) | The page is a design guide, not a product list. It cannot beat the head term, and the real queries are the segmental ones. |
+| retaining-wall-surcharge-explained | surcharge load (170) | retaining wall surcharge (140) | The page ranks 9 to 15 for the retaining-wall phrasing, and "what is surcharge" questions. |
+| retaining-wall-footing-depth | how deep should a retaining wall footing be (30) | retaining wall footing depth (90) | The question form is unmeasured. The noun form is what people type. |
+| retaining-wall-near-foundation | retaining wall setback (20) | retaining wall next to house foundation | Queries are "next to / against house foundation" at positions 8 to 16. Planner shows "retaining wall foundation" at 590 a month. |
+| retaining-wall-cost-per-linear-foot | retaining wall cost per foot (170) | retaining wall cost per linear foot (170) | Same volume; the page earned its impressions on the "linear foot" form. |
+
+**Titles rewritten** (all 60 characters or fewer, descriptions 155 or fewer): surcharge, geogrid, near-foundation, footing depth, tiered, terraced, backfill, gravity sizing, CMU, segmental, how-to-build, cost, cost-per-linear-foot, gravel, plus both calculators ("Cost Calculator and Estimator by State", "Block Calculator: Blocks, Caps, Gravel"). The gravel guide went from 73 to 57 characters in the title and 172 to 141 in the description. The types guide description was cut from 165 to 140.
+
+**Seasonality.** "retaining wall cost calculator" runs 170 in November and 4,400 in July; "retaining wall backfill" 390 in December and 1,000 from March to May. December impressions understate spring by a factor of three to ten. Judge the CTR changes in April, not January.
+
+**Planner spot checks added to the tables above.** geogrid 33,100 (head, not a target: it is a product search), gravity retaining wall 1,300, cmu retaining wall 480, tiered retaining wall 480, terrace walls 320, retaining wall backfill 720, retaining wall foundation 590, retaining wall estimator 1,900, retaining wall against house 50.
+
+## 7. Target ownership (one primary keyword per page)
+
+| Primary keyword | Owner |
+|---|---|
+| retaining wall design | retaining-wall-engineering-basics |
+| gravity retaining wall | gravity-retaining-wall-sizing |
+| cmu retaining wall | cmu-retaining-wall-design |
+| segmental retaining wall | segmental-retaining-wall-blocks |
+| terraced retaining wall | terraced-retaining-walls |
+| tiered retaining wall | tiered-retaining-wall-spacing |
+| retaining wall surcharge | retaining-wall-surcharge-explained |
+| retaining wall backfill | retaining-wall-soil-and-backfill |
+| retaining wall footing depth | retaining-wall-footing-depth |
+| retaining wall cost calculator, estimator | /calculators/retaining-wall-cost-calculator |
+| retaining wall block calculator | /calculators/retaining-wall-blocks-calculator |
+
+`test/post-clusters.test.mts` fails if two guides share a primary keyword, if a title passes 60 characters or a description passes 155, or if a body links to a guide that does not exist.
+
+## 8. Still open
+
+- "retaining wall repair" (1,900 a month, two rows in section 3) has no guide on the live branch. A repair guide exists on `main` but is not on the branch the site builds from; the sweep notes list this.
+- "retaining wall weep holes" (720, index 10) and "retaining wall drainage pipe" (1,000) have no page of their own.
+- Segmental guide: positions 69 to 92. Retitled, not yet rewritten; revisit in March.
