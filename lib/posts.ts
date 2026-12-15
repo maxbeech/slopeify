@@ -3106,7 +3106,7 @@ const WEEK3_POSTS: Post[] = [
   {
     slug: "retaining-wall-design-software",
     keyword: "retaining wall design software",
-    title: "Retaining Wall Design Software: Free Calculator or Paid Tool?",
+    title: "Retaining Wall Design Software: Free or Paid Tool?",
     description:
       "Free retaining wall design software compared with paid tools such as SkyCiv and ClearCalcs, with a worked 4 ft and 6 ft example from our own engine.",
     date: "2026-12-15",

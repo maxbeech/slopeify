@@ -43,6 +43,7 @@ export const POST_CLUSTERS: PostCluster[] = [
       "when-do-you-need-geogrid",
       "retaining-wall-soil-and-backfill",
       "retaining-wall-footing-depth",
+      "retaining-wall-design-software",
     ],
     calculators: ["retaining-wall-base-calculator", "concrete-retaining-wall-calculator"],
   },

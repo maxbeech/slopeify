@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-15: Retaining wall design software guide
+
+### Added
+- `/blog/retaining-wall-design-software`: free calculator versus paid design tools, with a worked 4 ft and 6 ft example from the sizing engine. Listed in the design cluster in `lib/post-clusters.ts`.
+
 ## 2026-12-11: Link and keyword sweep
 
 ### Changed
