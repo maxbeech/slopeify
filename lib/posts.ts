@@ -3101,7 +3101,108 @@ For a 20-ft, 4-ft-high block wall, the two gravel lines come to about $275 of an
   },
 ];
 
+// Week 3 batch: tool-comparison guide, worked example from the design engine.
+const WEEK3_POSTS: Post[] = [
+  {
+    slug: "retaining-wall-design-software",
+    keyword: "retaining wall design software",
+    title: "Retaining Wall Design Software: Free Calculator or Paid Tool?",
+    description:
+      "Free retaining wall design software compared with paid tools such as SkyCiv and ClearCalcs, with a worked 4 ft and 6 ft example from our own engine.",
+    date: "2026-12-15",
+    readMins: 8,
+    image: "/blog/gravity-retaining-wall-sizing.jpg",
+    imageCredit: "Photo by Muhammed Zahid Bulut / Pexels",
+    body: `Retaining wall design software does two different jobs, and most people searching the phrase want only one of them. Some tools size a wall quickly, so you know roughly what you are building and what it will cost. Others produce the stamped calculation package a building department expects for a tall wall. This guide separates the two, shows what our free engine returns for a 4 ft and a 6 ft wall, and says plainly where that engine stops.
+
+## Key takeaways
+
+- A free sizing tool answers how big, roughly, and what it will cost. A stamped design above 4 ft is an engineer's job, and the better tools say so themselves.
+- Every gravity wall passes three checks: overturning (a factor of 2.0 or more), sliding (1.5 or more) and bearing pressure below the soil's allowable value.
+- Our engine sizes a 4 ft clean-sand block wall at a 2.0 ft base, with overturning 3.0 and sliding 2.2, and no reinforcement needed.
+- The same wall at 6 ft needs a 3.0 ft base and an engineered design, and the engine flags that.
+- SkyCiv's paid module designs cantilever and gravity walls to ACI 318-19 and AS 3600:2018 and prints PDF calculation reports. ClearCalcs' pricing page lists euro subscriptions, and its published plan lists do not name a retaining wall calculator.
+
+## What a retaining wall design tool has to check
+
+A gravity wall holds back soil with its own weight. Soil pressure tries to tip the wall over its toe, and the same pressure tries to slide the whole wall forward across its base. A design tool has to show that the weight of the wall resists both.
+
+Overturning is a moment comparison. The stabilising moment of the wall's weight about the toe, divided by the moment from the soil, must come to at least 2.0. Sliding is a force comparison. The friction under the base, divided by the horizontal soil force, must come to at least 1.5. The third check is bearing. The pressure the base puts on the soil must stay under the soil's allowable value, and the resultant force should land inside the middle third of the base, so the wall is not lifting off the ground at its heel.
+
+Every serious tool runs these same checks. What differs is scope. Some only handle gravity walls. Others also design the reinforced concrete stem of a cantilever wall, check shear and bending in the steel, and print a report a building department will accept. Our engine covers the first group. The rest of this guide shows why that distinction decides which tool you need.
+
+## Free engine versus paid design software
+
+Our free calculator is built for sizing. You enter height, length, backfill soil, foundation soil, wall type, slope, surcharge and state. It returns the lateral pressure, the minimum base width that passes all three checks, whether reinforcement is needed, a materials list, a cost range and a permit verdict. For the wall types it covers, [gravity retaining wall sizing](/blog/gravity-retaining-wall-sizing) explains the arithmetic behind the base width in more detail.
+
+What it does not do is design a reinforced stem, and it does not produce a stamped report. Those are the gaps paid software fills.
+
+SkyCiv sits in the paid category. Its retaining wall page describes a free calculator for preliminary design. The full product covers stem, toe, heel and key design checks, multi-layer soils, line, patch and uniform loading, and detailed PDF reports with code references. The page states support for ACI 318-19 and AS 3600:2018, and says plans carry no lock-in contracts. It does not publish prices, so you need its pricing page for current figures. Source: [SkyCiv retaining wall design](https://skyciv.com/structural-software/retaining-wall-design).
+
+ClearCalcs is a subscription library of engineering calculators. Its pricing page, at the time of writing, lists monthly plans in euros: €45 for Basic, €69 for Pro and €125 for Ultimate, with lower per-month rates on annual billing. Its published plan lists do not name a retaining wall calculator. Check the current tool list before you subscribe, because paying for the wrong tools is the costliest mistake in this comparison. Source: [ClearCalcs pricing](https://calcs.com/pricing).
+
+## A worked example from our engine
+
+Take a 30 ft segmental block wall on level ground, with clean sand as both the backfill and the foundation, no surcharge and the California cost index. We ran the engine at 4 ft and at 6 ft. These are the engine's own outputs, not hand estimates.
+
+| Check | 4 ft wall | 6 ft wall |
+|---|---|---|
+| Active lateral pressure (equivalent fluid) | 30 pcf | 30 pcf |
+| Minimum base width | 2.0 ft | 3.0 ft |
+| Overturning factor (need 2.0) | 3.0 | 3.0 |
+| Sliding factor (need 1.5) | 2.2 | 2.2 |
+| Maximum base pressure (allowable 2,000 psf) | 960 psf | 1,440 psf |
+| Reinforcement needed | No | No |
+| Blocks and caps | 126 blocks, 32 caps | 189 blocks, 32 caps |
+| Materials subtotal | $2,080 | $2,776 |
+| Installed range (engine estimate) | $4,608 to $9,216 | $6,912 to $13,824 |
+| Engineered design required | No | Yes |
+
+Going from 4 ft to 6 ft raises the engine's soil force by a factor of 2.25, from 240 to 540 in its internal units. Soil pressure grows with the square of the height, so a 50 per cent taller wall is pushed about 2.25 times as hard. The engine widens the base from 2.0 to 3.0 ft to keep the wall passing. The base-to-height ratio is 0.5 in both cases, which is why the two factors match.
+
+The 4 ft result is useful for planning. The permit verdict for that wall says many jurisdictions exempt a wall of that height with no surcharge, while noting that some require a permit for any retaining wall. The 6 ft result is different. The engine's warning reads: "This wall needs an engineered, stamped design and almost certainly a permit. Use this estimate to plan and budget, then hire a licensed engineer." That line follows the 4 ft threshold in IRC R404.1 and IBC 1807.2.3.
+
+## Where a free engine stops
+
+Three limits matter more than the feature list.
+
+- **Wall types.** The engine sizes gravity-type walls: segmental block, poured concrete gravity, timber and boulder. A reinforced cantilever stem is outside its scope, so use [gravity vs cantilever retaining walls](/blog/gravity-vs-cantilever-retaining-walls) to decide which family your wall belongs to.
+- **Soil.** Soil properties come from typical values in the engine's table. A site with unknown or variable soil needs a geotechnical report, and no sizing tool replaces one.
+- **Sign-off.** A free sizing output is not a permit drawing. Above 4 ft, or with a surcharge such as a driveway, the design needs a licensed engineer's stamp, whatever the software says.
+
+## How to choose
+
+- **Planning a budget or a base width:** a free sizing tool is enough. Cross-check the three checks against [retaining wall engineering basics](/blog/retaining-wall-engineering-basics).
+- **Preparing a permit application for a wall over 4 ft:** use an engineer, and ask whether they will work from software that prints code references. [The permit guide](/blog/retaining-wall-permit-guide) lists what most building departments ask for.
+- **Designing a cantilever or reinforced concrete wall:** paid design software with stem checks, plus an engineer to review it.
+
+Surcharge is the input most often left out of a planning estimate, and it changes the pressure a design has to resist. [Retaining wall surcharge explained](/blog/retaining-wall-surcharge-explained) shows how it enters the calculation. Reinforcement is the next question once a gravity wall stops passing, and [when you need geogrid](/blog/when-do-you-need-geogrid) covers that threshold.
+
+To run your own numbers, use the [segmental block retaining wall calculator](/calculators/segmental-block-retaining-wall-calculator). It is free to use, and the result is a planning estimate, not a stamped design.
+
+## Frequently asked questions
+
+### Is there free retaining wall design software?
+
+Yes. A free calculator can size a gravity wall's base width, check overturning, sliding and bearing, and estimate materials. It is meant for preliminary sizing. SkyCiv also offers a free retaining wall calculator for preliminary design. Either way, a stamped design for a wall over 4 ft still needs an engineer.
+
+### Do I need an engineer to design a retaining wall?
+
+Under the 4 ft rule in IRC R404.1 and IBC 1807.2.3, a wall retaining more than 4 ft of earth needs an engineered design. Surcharges and slopes can change where that line falls, which is why they are inputs to the engine. Confirm the requirement with your local building department, because it is applied locally.
+
+### What factors of safety do retaining wall calculations need?
+
+At least 2.0 against overturning and 1.5 against sliding, following the NCMA design guidance for segmental walls. The engine uses those two numbers as its pass thresholds, and it also checks bearing against the soil's allowable value.
+
+### Is SkyCiv or ClearCalcs better for retaining walls?
+
+It depends on the wall. For cantilever stem design with a calculation report, SkyCiv's paid module covers that scope. For sizing a gravity wall at no cost, a free calculator is enough. Check ClearCalcs' current plan contents before you subscribe, since its published lists do not name a retaining wall calculator.
+`,
+  },
+];
+
 POSTS.push(...WEEK2_POSTS);
+POSTS.push(...WEEK3_POSTS);
 
 export function postBySlug(slug: string): Post | undefined {
   return POSTS.find((p) => p.slug === slug);
