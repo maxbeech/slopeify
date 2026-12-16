@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-16: Calculator call-to-action after the guide intro
+
+### Changed
+- Guides now show the "Design your wall in 30 seconds" calculator call-to-action directly after the intro, as well as at the end. Before this, the only calculator call-to-action sat after the last section, and the 175 guide landings in the 28 days to 15 December 2026 produced 11 key events (about 6%) against about 80% on the base calculator page's own landings. The block moved to `components/DesignWallCta.tsx` so both placements share one definition; copy and links are unchanged.
+- Measured by GA4 `calculator_used` and key events on guide landing pages. Baseline in the Funnel Actions table.
+
 ## 2026-12-15: Retaining wall design software guide
 
 ### Added
