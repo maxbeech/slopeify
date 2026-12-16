@@ -5,6 +5,7 @@ import { POSTS, postBySlug } from "@/lib/posts";
 import { clusterGuides } from "@/lib/post-clusters";
 import { relatedCalculators, relatedPosts } from "@/lib/related";
 import { SITE, breadcrumbLd } from "@/lib/site";
+import DesignWallCta from "@/components/DesignWallCta";
 
 export const revalidate = 604800; // 1 week ISR
 
@@ -343,6 +344,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
       <div className="mt-1 text-right text-[11px] text-slate-400">{p.imageCredit}</div>
 
       <div className="mt-4">{renderBlocks(intro, "intro")}</div>
+      <DesignWallCta className="mt-6" />
       <Toc sections={sections} />
 
       {sections.map((s, si) => {
@@ -383,18 +385,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
         </p>
       </section>
 
-      <div className="mt-8 rounded-2xl border border-emerald-200 bg-emerald-50 p-6 text-center">
-        <div className="font-semibold text-slate-900">Design your wall in 30 seconds</div>
-        <p className="mt-1 text-sm text-slate-600">Base width, factors of safety, materials and cost, all free.</p>
-        <div className="mt-4 flex flex-wrap justify-center gap-2.5">
-          <Link href="/" className="inline-block rounded-lg bg-emerald-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-emerald-800">
-            Open the calculator
-          </Link>
-          <Link href="/find-a-pro" className="inline-block rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50">
-            Find a local pro
-          </Link>
-        </div>
-      </div>
+      <DesignWallCta />
     </article>
   );
 }
