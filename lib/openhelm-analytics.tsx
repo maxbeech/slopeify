@@ -124,9 +124,11 @@ export function identify({ userRef, plan }: { userRef: string; plan: AnalyticsPl
  * Query parameters that never go to GA. `session_id` is Stripe Checkout's return
  * parameter, and a product that unlocks a purchase with it (Slopeify's /report)
  * would otherwise hand GA a working download link on every buyer's first view.
+ * `q`, `address`, `lat` and `lon` carry the place someone looked up on /soil, and `sq`
+ * is an older soil hand-off parameter: a home address is personal data and stays out of GA.
  * NOTE: local addition; port it to the canonical copy before the next regenerate.
  */
-export const REDACTED_QUERY_PARAMS = ["session_id"];
+export const REDACTED_QUERY_PARAMS = ["session_id", "q", "sq", "address", "lat", "lon"];
 
 /** `url` (absolute or path) with the redacted parameters removed, same shape back. */
 export function redactUrl(url: string): string {
@@ -165,7 +167,8 @@ function PageViews() {
     if (!analyticsEnabled || !pathname) return;
     // Hooks trigger observation; the browser URL is the emission-time source of truth.
     const current = new URL(window.location.href);
-    const url = current.pathname + current.search;
+    // Compared after redaction, so a second /soil lookup (only ?q= changes) is not a new page view.
+    const url = redactUrl(current.pathname + current.search);
     if (lastSent.current === url) return;
     lastSent.current = url;
     trackPageView(url);

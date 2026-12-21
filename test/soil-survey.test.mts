@@ -8,9 +8,9 @@ import { lookupSoil, type LookupResult } from "../lib/soil-survey/lookup.ts";
 import { parseQuery } from "../lib/soil-survey/parse.ts";
 import { soilForUscs, shrinkSwellOf, wallSoilFrom, groupsOf } from "../lib/soil-survey/wall-soil.ts";
 import { surveyIso, horizonsFor, ksatInPerHr } from "../lib/soil-survey/interpret.ts";
-import { createLimiter, clientKey } from "../lib/soil-survey/ratelimit.ts";
+import { createLimiter, clientKey, ipBucket } from "../lib/soil-survey/ratelimit.ts";
 import { handleSoilRequest, type SoilApiDeps } from "../lib/soil-survey/api.ts";
-import { decodeSoilSource, encodeSoilSource, decodeInputs } from "../lib/calc-url.ts";
+import { decodeSoilSource, encodeSoilSource, decodeInputs, rememberSoilQuery } from "../lib/calc-url.ts";
 
 let pass = 0, fail = 0;
 function check(name: string, cond: boolean, detail = "") {
@@ -45,7 +45,7 @@ check("sibley: slowest Ksat converted to in/hr", sib.soil?.septic.slowestKsatInH
 check("sibley: water table note in inches and cm", (sib.soil?.notes ?? []).some((n) => /12 in \(30 cm\)/.test(n)));
 const url = new URLSearchParams((sib.calculator?.url ?? "").replace(/^\/\?/, ""));
 check("sibley: calculator link sets soils, state and provenance", url.get("b") === "fat-clay" && url.get("f") === "fat-clay" && url.get("st") === "iowa" && url.get("mu") === "410180", sib.calculator?.url);
-check("sibley: calculator link decodes in the calculator", decodeInputs(`?${url}`).foundationSoilId === "fat-clay" && decodeSoilSource(`?${url}`)?.mukey === "410180");
+check("sibley: calculator link decodes in the calculator", decodeInputs(`?${url}`).foundationSoilId === "fat-clay" && decodeSoilSource(`?${url}`, null)?.mukey === "410180");
 check("sibley: sources name NRCS, Census and the IBC tables", ["sdmdataaccess", "geocoding.geo.census.gov", "1610", "1806"].every((k) => sib.sources.some((s) => s.url.includes(k))));
 
 const forest = results["buncombe-forest"];
@@ -129,6 +129,10 @@ console.log("rate limit");
   check("Helm7 client header preferred", clientKey(new Headers({ "x-helm7-client-ip": "203.0.113.9", "x-forwarded-for": "1.1.1.1" })) === "203.0.113.9");
   check("rightmost forwarded-for used otherwise", clientKey(new Headers({ "x-forwarded-for": "9.9.9.9, 198.51.100.7" })) === "198.51.100.7");
   check("junk header ignored", clientKey(new Headers({ "x-helm7-client-ip": "<script>" })) === "unknown");
+  check("IPv6 addresses in one /64 share a bucket", ipBucket("2001:db8:aa:bb:1::7") === "2001:db8:aa:bb::/64" && ipBucket("2001:0db8:00aa:00bb:ffff:1:2:3") === "2001:db8:aa:bb::/64");
+  check("different /64s are different buckets", ipBucket("2001:db8:aa:bc::1") !== ipBucket("2001:db8:aa:bb::1"));
+  check("IPv4-mapped IPv6 unwraps to IPv4", ipBucket("::ffff:203.0.113.9") === "203.0.113.9");
+  check("Helm7 IPv6 header is bucketed", clientKey(new Headers({ "x-helm7-client-ip": "2001:db8::1" })) === "2001:db8:0:0::/64");
 }
 
 console.log("API handler");
@@ -161,10 +165,26 @@ console.log("API handler");
 }
 
 console.log("calculator soil source");
-check("round trip", decodeSoilSource(`?h=4${encodeSoilSource({ mukey: "410180", query: "120 11th Ave NE, Sibley" })}`)?.query === "120 11th Ave NE, Sibley");
-check("non-numeric map unit key rejected", decodeSoilSource("?mu=1;drop&sq=hello there") === null);
-check("markup stripped from the query", decodeSoilSource("?mu=1&sq=<b>abc</b>")?.query === "babc/b");
-check("no source -> empty suffix", encodeSoilSource(null) === "");
+{
+  const mem = new Map<string, string>();
+  const store = { getItem: (k: string) => mem.get(k) ?? null, setItem: (k: string, v: string) => void mem.set(k, v) };
+  check("the URL carries the map unit only, never the address", encodeSoilSource({ mukey: "410180", query: "120 11th Ave NE, Sibley" }) === "&mu=410180");
+  check("the address comes back from this tab's storage", (rememberSoilQuery("410180", "120 11th Ave NE, Sibley", store), decodeSoilSource("?h=4&mu=410180", store)?.query === "120 11th Ave NE, Sibley"));
+  check("a shared link (no stored address) still names the map unit", (() => { const s2 = decodeSoilSource("?mu=410180", null); return s2?.mukey === "410180" && s2.query === null; })());
+  check("an address passed in the URL is ignored", decodeSoilSource("?mu=1&sq=120 Main St", null)?.query === null);
+  check("non-numeric map unit key rejected", decodeSoilSource("?mu=1;drop", store) === null);
+  check("markup stripped from a stored query", (rememberSoilQuery("7", "<b>abc</b>", store), decodeSoilSource("?mu=7", store)?.query === "babc/b"));
+  check("no source -> empty suffix", encodeSoilSource(null) === "");
+  check("calculator link from a lookup has no address in it", !/sq=|Sibley|11th/i.test(sib.calculator?.url ?? "x"), sib.calculator?.url);
+}
+
+console.log("analytics redaction");
+{
+  const { redactUrl } = await import("../lib/openhelm-analytics.tsx");
+  const red = redactUrl("https://www.slopeify.com/soil?q=120%2011th%20Ave%20NE&x=1");
+  check("the /soil query never reaches analytics", !red.includes("11th") && red.includes("x=1"), red);
+  check("lat, lon and sq are redacted too", !/lat=|lon=|sq=/.test(redactUrl("/?h=4&sq=abc&lat=1&lon=2")));
+}
 
 console.log(`\n${pass} passed, ${fail} failed`);
 if (fail) process.exit(1);

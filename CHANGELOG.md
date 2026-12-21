@@ -12,6 +12,8 @@
 
 ### Changed
 - `llms.txt` no longer says the site has no public API.
+- Privacy: the address typed on `/soil` is never put in the calculator link (only the NRCS map unit key is; the address waits in this tab's sessionStorage), and `q`, `sq`, `address`, `lat` and `lon` are redacted from GA page views (`lib/openhelm-analytics.tsx`, a local change to port to the canonical copy). `/privacy` explains where a lookup goes.
+- The API's fair-use limit buckets IPv6 clients by /64 and unwraps IPv4-mapped addresses, so rotating addresses inside one allocation does not reset it.
 
 ## 2026-12-16: Calculator call-to-action after the guide intro
 

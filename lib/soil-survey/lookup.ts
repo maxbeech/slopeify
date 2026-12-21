@@ -50,8 +50,8 @@ const stateSlugFor = (abbr: string | null) => STATES.find((s) => s.abbr === abbr
 /** The calculator link carries the chosen soils, the state, and where they came from (mu = map unit key, sq = query). */
 export function calculatorLink(r: { backfillSoilId: string; foundationSoilId: string; stateSlug: string; mukey: string; query: string }) {
   const base = encodeInputs({ ...DEFAULT_INPUTS, backfillSoilId: r.backfillSoilId, foundationSoilId: r.foundationSoilId, stateSlug: r.stateSlug });
-  const extra = new URLSearchParams({ mu: r.mukey, sq: r.query.slice(0, 120) });
-  return `/?${base}&${extra.toString()}`;
+  // The address is deliberately left out: links get shared and page URLs reach analytics.
+  return `/?${base}&${new URLSearchParams({ mu: r.mukey }).toString()}`;
 }
 
 export function summaryLine(s: SoilReading): string {

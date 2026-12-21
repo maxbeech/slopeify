@@ -43,14 +43,33 @@ export function createLimiter({ limit = 20, windowMs = 10 * 60 * 1000, maxKeys =
  * real visitor address on every request, so it is preferred when it is a valid IP. Otherwise the rightmost
  * X-Forwarded-For entry (the one the last proxy appended), otherwise one shared bucket.
  */
+/**
+ * The rate-limit bucket for an address. IPv4 is used as is (IPv4-mapped IPv6 is unwrapped
+ * to it); IPv6 is cut to its /64, the block one household or server is normally given,
+ * so rotating through addresses inside it does not reset the limit.
+ */
+export function ipBucket(ip: string): string | null {
+  const v = ip.trim();
+  const mapped = /^::ffff:(\d{1,3}(?:\.\d{1,3}){3})$/i.exec(v);
+  if (mapped && isIP(mapped[1]) === 4) return mapped[1];
+  const kind = isIP(v);
+  if (kind === 4) return v;
+  if (kind !== 6) return null;
+  const [head, tail = ""] = v.toLowerCase().split("::");
+  const h = head ? head.split(":") : [];
+  const t = tail ? tail.split(":") : [];
+  const groups = v.includes("::") ? [...h, ...Array(8 - h.length - t.length).fill("0"), ...t] : h;
+  if (groups.length !== 8 || groups.some((g) => g.includes("."))) return v.toLowerCase();
+  return `${groups.slice(0, 4).map((g) => g.replace(/^0+(?=.)/, "")).join(":")}::/64`;
+}
+
 export function clientKey(headers: Headers): string {
-  const helm7 = String(headers.get("x-helm7-client-ip") || "").trim();
-  if (helm7 && isIP(helm7)) return helm7;
+  const helm7 = ipBucket(String(headers.get("x-helm7-client-ip") || ""));
+  if (helm7) return helm7;
   const xff = String(headers.get("x-forwarded-for") || "")
     .split(",")
     .map((v) => v.trim())
     .filter(Boolean);
-  const last = xff[xff.length - 1];
-  if (last && isIP(last)) return last;
-  return "unknown";
+  const last = xff.length ? ipBucket(xff[xff.length - 1]) : null;
+  return last ?? "unknown";
 }

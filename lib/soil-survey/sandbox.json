@@ -221,7 +221,7 @@
   "backfillSoilId": "fat-clay",
   "foundationSoilId": "fat-clay",
   "stateSlug": "iowa",
-  "url": "/?h=4&l=30&b=fat-clay&f=fat-clay&w=segmental&sl=0&sc=0&r=0&sat=0&st=iowa&bs=standard&mu=410180&sq=120+11th+Ave+NE%2C+Sibley%2C+IA+51249"
+  "url": "/?h=4&l=30&b=fat-clay&f=fat-clay&w=segmental&sl=0&sc=0&r=0&sat=0&st=iowa&bs=standard&mu=410180"
  },
  "retrievedOn": "2026-12-21",
  "note": "Screening information from the USDA soil survey. It is not a site investigation, a perc test or a geotechnical report, and one point does not describe a whole lot.",

@@ -140,8 +140,17 @@ export default function Calculator({
         </Field>
         {soilSrc ? (
           <p className="-mt-2 text-xs leading-relaxed text-slate-600" data-testid="soil-source">
-            Soils set from the USDA soil survey for <span className="font-medium text-slate-800">{soilSrc.query}</span> (map unit {soilSrc.mukey}).{" "}
-            <Link href={`/soil?q=${encodeURIComponent(soilSrc.query)}`} className="text-emerald-700 underline underline-offset-2">See the soil report</Link>
+            {soilSrc.query ? (
+              <>
+                Soils set from the USDA soil survey for <span className="font-medium text-slate-800">{soilSrc.query}</span> (map unit {soilSrc.mukey}).{" "}
+                <Link href={`/soil?q=${encodeURIComponent(soilSrc.query)}`} className="text-emerald-700 underline underline-offset-2">See the soil report</Link>
+              </>
+            ) : (
+              <>
+                Soils set from USDA soil survey map unit {soilSrc.mukey}.{" "}
+                <Link href="/soil" className="text-emerald-700 underline underline-offset-2">Check your own address</Link>
+              </>
+            )}
           </p>
         ) : (
           <p className="-mt-2 text-xs text-slate-500">

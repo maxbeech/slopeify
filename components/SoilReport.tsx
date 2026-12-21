@@ -8,6 +8,7 @@ import type { LookupResult } from "@/lib/soil-survey/lookup";
 import { soilById, type SoilType } from "@/lib/soil";
 import { cmToIn } from "@/lib/soil-survey/interpret";
 import { trackJourney } from "@/lib/analytics-events";
+import { rememberSoilQuery } from "@/lib/calc-url";
 
 const NR = "Not reported";
 const depth = (cm: number | null) => (cm === null ? NR : `${cmToIn(cm)} in (${cm} cm)`);
@@ -101,7 +102,10 @@ export default function SoilReport({ r }: { r: LookupResult }) {
               <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
                 <Link
                   href={r.calculator.url}
-                  onClick={() => trackJourney("soil_to_calculator", { foundation: r.calculator!.foundationSoilId, backfill: r.calculator!.backfillSoilId })}
+                  onClick={() => {
+                    if (r.soil) rememberSoilQuery(r.soil.mapUnit.mukey, r.query);
+                    trackJourney("soil_to_calculator", { foundation: r.calculator!.foundationSoilId, backfill: r.calculator!.backfillSoilId });
+                  }}
                   className="inline-flex justify-center rounded-lg bg-emerald-700 px-5 py-3 text-sm font-semibold text-white transition hover:bg-emerald-800"
                 >
                   Use these soils in the wall calculator

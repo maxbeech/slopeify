@@ -25,6 +25,16 @@ export default function Privacy() {
         directly into the URL, which only you hold.
       </p>
 
+      <h2 className="mt-8 text-xl font-bold text-slate-900">Soil report lookups</h2>
+      <p className="mt-2 text-slate-600">
+        When you look up an address on the soil report, our server sends it to the U.S. Census Bureau
+        geocoder to find its coordinates, then sends those coordinates to the USDA NRCS Soil Data Access
+        service. Both are public U.S. government services. We keep the answer in memory for up to a day so a
+        repeat lookup is fast, and we do not store it in a database or tie it to you. The address stays in
+        your browser&apos;s address bar so you can reload the report; it is removed from any page-view data
+        before analytics sees it, and it is not put in the calculator link you can share.
+      </p>
+
       <h2 className="mt-8 text-xl font-bold text-slate-900">Analytics</h2>
       <p className="mt-2 text-slate-600">
         We do not currently run page analytics on this site. If that changes, we will say so here.

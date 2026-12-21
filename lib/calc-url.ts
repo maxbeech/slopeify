@@ -72,21 +72,44 @@ export function decodeInputs(search: string, fallbackState = DEFAULT_INPUTS.stat
 
 // Where the soils came from, when the /soil lookup set them: mu = NRCS map unit key, sq = the query typed.
 // Kept apart from DesignInputs so the engine, the Pro report and share links stay unchanged.
+/**
+ * Where the calculator's soils came from. Only the NRCS map unit key goes in the URL,
+ * so a shared link or an analytics page view never carries the address someone typed.
+ * The address itself stays in this tab's sessionStorage (rememberSoilQuery), keyed by map unit.
+ */
 export interface SoilSource {
   mukey: string;
-  query: string;
+  query: string | null;
 }
 
-export function decodeSoilSource(search: string): SoilSource | null {
-  const p = new URLSearchParams(search);
-  const mukey = p.get("mu") ?? "";
-  const query = (p.get("sq") ?? "").replace(/[\u0000-\u001f<>]/g, "").replace(/\s+/g, " ").trim().slice(0, 120);
-  if (!/^\d{1,12}$/.test(mukey) || query.length < 3) return null;
+export const SOIL_QUERY_KEY = (mukey: string) => `slopeify:soil-query:${mukey}`;
+
+export function cleanSoilQuery(raw: string | null | undefined): string | null {
+  const q = String(raw ?? "").replace(/[\u0000-\u001f<>]/g, "").replace(/\s+/g, " ").trim().slice(0, 120);
+  return q.length >= 3 ? q : null;
+}
+
+type Store = Pick<Storage, "getItem" | "setItem">;
+const tabStore = (): Store | null => {
+  try { return typeof window === "undefined" ? null : window.sessionStorage; } catch { return null; }
+};
+
+/** Called by the soil report just before it opens the calculator. */
+export function rememberSoilQuery(mukey: string, query: string, store: Store | null = tabStore()): void {
+  const q = cleanSoilQuery(query);
+  if (!store || !q || !/^\d{1,12}$/.test(mukey)) return;
+  try { store.setItem(SOIL_QUERY_KEY(mukey), q); } catch { /* storage full or blocked: the line just omits the address */ }
+}
+
+export function decodeSoilSource(search: string, store: Store | null = tabStore()): SoilSource | null {
+  const mukey = new URLSearchParams(search).get("mu") ?? "";
+  if (!/^\d{1,12}$/.test(mukey)) return null;
+  let query: string | null = null;
+  try { query = cleanSoilQuery(store?.getItem(SOIL_QUERY_KEY(mukey))); } catch { query = null; }
   return { mukey, query };
 }
 
-/** The "&mu=..&sq=.." suffix for a URL that already has a query string, or "" when there is no source. */
+/** The "&mu=.." suffix for a URL that already has a query string, or "" when there is no source. */
 export function encodeSoilSource(src: SoilSource | null): string {
-  if (!src) return "";
-  return `&${new URLSearchParams({ mu: src.mukey, sq: src.query }).toString()}`;
+  return src ? `&${new URLSearchParams({ mu: src.mukey }).toString()}` : "";
 }
