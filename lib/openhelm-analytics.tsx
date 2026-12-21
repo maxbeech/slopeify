@@ -101,7 +101,11 @@ function pushCommand(..._command: GtagArgs): void {
 export function track(event: string, params: Record<string, unknown> = {}): boolean {
   if (!analyticsEnabled) return false;
   if (typeof window === "undefined") return false;
-  pushCommand("event", event, params);
+  // gtag fills page_location from the live URL on every event, so set the redacted one
+  // first (it also covers events other modules push later) and send it explicitly too.
+  const context = redactedContext();
+  pushCommand("set", context);
+  pushCommand("event", event, { ...context, ...params });
   return true;
 }
 
@@ -130,6 +134,13 @@ export function identify({ userRef, plan }: { userRef: string; plan: AnalyticsPl
  */
 export const REDACTED_QUERY_PARAMS = ["session_id", "q", "sq", "address", "lat", "lon"];
 
+/** The page_location and page_referrer gtag should report: the live values, redacted. */
+export function redactedContext(): { page_location: string; page_referrer: string } {
+  const loc = typeof window !== "undefined" ? String(window.location?.href ?? "") : "";
+  const ref = typeof document !== "undefined" ? String((document as { referrer?: string }).referrer ?? "") : "";
+  return { page_location: loc ? redactUrl(loc) : "", page_referrer: ref ? redactUrl(ref) : "" };
+}
+
 /** `url` (absolute or path) with the redacted parameters removed, same shape back. */
 export function redactUrl(url: string): string {
   const absolute = /^[a-z][a-z0-9+.-]*:/i.test(url);
@@ -144,9 +155,12 @@ export function redactUrl(url: string): string {
 export function trackPageView(url: string): boolean {
   if (!analyticsEnabled) return false;
   if (typeof window === "undefined") return false;
+  const context = redactedContext();
+  pushCommand("set", context);
   pushCommand("event", "page_view", {
     page_path: redactUrl(url),
-    page_location: redactUrl(window.location.href),
+    page_location: context.page_location,
+    page_referrer: context.page_referrer,
     page_title: document.title,
   });
   return true;
@@ -209,9 +223,12 @@ export function OpenHelmAnalytics() {
         {`window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 window.gtag = window.gtag || gtag;
-gtag('set', { send_page_view: false });
+var ohRedact = function (raw) {
+  try { var u = new URL(raw); ${JSON.stringify(REDACTED_QUERY_PARAMS)}.forEach(function (p) { u.searchParams.delete(p); }); return u.href; } catch (e) { return ""; }
+};
+gtag('set', { send_page_view: false, page_location: ohRedact(location.href), page_referrer: document.referrer ? ohRedact(document.referrer) : "" });
 gtag('js', new Date());
-gtag('config', '${MEASUREMENT_ID}', { send_page_view: false });`}
+gtag('config', '${MEASUREMENT_ID}', { send_page_view: false, page_location: ohRedact(location.href) });`}
       </Script>
       <Suspense fallback={null}>
         <PageViews />
