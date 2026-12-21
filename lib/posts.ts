@@ -1,3 +1,4 @@
+import { SOIL_POSTS } from "./posts-soil";
 // SEO guides. Bodies are plain markdown (## headings, - lists, paragraphs) and
 // rendered by a tiny formatter on the blog page. Every claim is consistent with
 // the engine and the cited codes, no fabricated numbers.
@@ -750,7 +751,7 @@ The cheapest way to check is to dig. A single test pit, 2-3 ft deep, at the wall
 - **The ribbon test** — squeeze a moist handful between your fingers. Sand won't hold a ribbon at all. Silt holds a short, crumbly one. Clay forms a long, smooth ribbon over an inch or two before breaking.
 - **Drainage** — pour a bucket of water into the pit. If it's gone in ten minutes, you've got granular soil. If it's still sitting there an hour later, you've got clay or a high water table, or both.
 
-For a broader picture before you dig, the USDA's Web Soil Survey is free and covers more than 95% of US counties with mapped soil units down to the parcel level, according to the [USDA Natural Resources Conservation Service](https://www.nrcs.usda.gov/resources/data-and-reports/web-soil-survey). It won't replace a test pit, but it's a useful first pass, especially if you're still deciding where on the property to put the wall.
+For a broader picture before you dig, the USDA's Web Soil Survey is free and covers more than 95% of US counties with mapped soil units down to the parcel level, according to the [USDA Natural Resources Conservation Service](https://www.nrcs.usda.gov/resources/data-and-reports/web-soil-survey). It won't replace a test pit, but it's a useful first pass, especially if you're still deciding where on the property to put the wall. Our [soil report by address](/soil) reads the same survey for one point, picks the soil class for the base and the backfill, and carries it into the calculator; the [Web Soil Survey guide](/blog/web-soil-survey-guide) shows how to read the official site.
 
 One homeowner we hear about often: they assumed their sloped backyard was "native clay all the way down," priced a wall for the worst case, and were about to over-engineer the footing. A single test pit found 18 inches of loose sandy fill from an old landscaping job, sitting over the clay. That changed the bearing assumption completely, and the footing design with it.
 
@@ -3203,6 +3204,7 @@ It depends on the wall. For cantilever stem design with a calculation report, Sk
 
 POSTS.push(...WEEK2_POSTS);
 POSTS.push(...WEEK3_POSTS);
+POSTS.push(...SOIL_POSTS);
 
 export function postBySlug(slug: string): Post | undefined {
   return POSTS.find((p) => p.slug === slug);

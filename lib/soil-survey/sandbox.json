@@ -1,0 +1,252 @@
+{
+ "query": "120 11th Ave NE, Sibley, IA 51249",
+ "location": {
+  "lat": 43.404541261327,
+  "lon": -95.736384033975,
+  "by": "census",
+  "matched": "120 11TH AVE NE, SIBLEY, IA, 51249",
+  "via": "as entered",
+  "state": "IA"
+ },
+ "soil": {
+  "mapUnit": {
+   "mukey": "410180",
+   "symbol": "91",
+   "name": "Primghar silty clay loam, 0 to 2 percent slopes",
+   "farmland": "All areas are prime farmland",
+   "areaSymbol": "IA143",
+   "areaName": "Osceola County, Iowa",
+   "surveyDate": "2026-09-08"
+  },
+  "props": {
+   "drainage": "Somewhat poorly drained",
+   "hydgrp": "C/D",
+   "slopePct": 1,
+   "waterTableCm": 30,
+   "bedrockCm": null,
+   "flooding": "None",
+   "pondingPct": 0,
+   "hydricPct": 5
+  },
+  "component": {
+   "cokey": "28625744",
+   "name": "Primghar",
+   "pct": 90,
+   "major": true,
+   "drainage": "Somewhat poorly drained",
+   "hydgrp": "C/D",
+   "taxonomy": "Fine-silty, mixed, superactive, mesic Aquic Hapludolls",
+   "frostAction": "High",
+   "corrosionConcrete": "Low",
+   "corrosionSteel": "High"
+  },
+  "otherComponents": [
+   {
+    "name": "Galva",
+    "pct": 5
+   },
+   {
+    "name": "Marcus",
+    "pct": 5
+   }
+  ],
+  "horizons": [
+   {
+    "name": "Ap",
+    "top": 0,
+    "bottom": 20,
+    "uscs": "MH",
+    "texture": "Silty clay loam",
+    "ksat": 0.7,
+    "lep": 4.6
+   },
+   {
+    "name": "A",
+    "top": 20,
+    "bottom": 43,
+    "uscs": "CH",
+    "texture": "Silty clay loam",
+    "ksat": 0.7,
+    "lep": 6.4
+   },
+   {
+    "name": "Bw",
+    "top": 43,
+    "bottom": 91,
+    "uscs": "CL",
+    "texture": "Silty clay loam",
+    "ksat": 3,
+    "lep": 4.7
+   },
+   {
+    "name": "Bkg",
+    "top": 91,
+    "bottom": 124,
+    "uscs": "CL",
+    "texture": "Silt loam",
+    "ksat": 9,
+    "lep": 3
+   },
+   {
+    "name": "Cg",
+    "top": 124,
+    "bottom": 152,
+    "uscs": "CL",
+    "texture": "Silt loam",
+    "ksat": 9,
+    "lep": 3.3
+   }
+  ],
+  "uses": [
+   {
+    "key": "septic",
+    "label": "Septic tank absorption fields",
+    "rating": "Very limited",
+    "reasons": [
+     {
+      "text": "Depth to saturated zone",
+      "index": 1,
+      "component": "Primghar"
+     },
+     {
+      "text": "Slow water movement",
+      "index": 1,
+      "component": "Primghar"
+     }
+    ]
+   },
+   {
+    "key": "slab",
+    "label": "Houses without basements",
+    "rating": "Very limited",
+    "reasons": [
+     {
+      "text": "Depth to saturated zone",
+      "index": 1,
+      "component": "Primghar"
+     },
+     {
+      "text": "Shrink-swell",
+      "index": 0.73,
+      "component": "Primghar"
+     }
+    ]
+   },
+   {
+    "key": "basement",
+    "label": "Houses with basements",
+    "rating": "Very limited",
+    "reasons": [
+     {
+      "text": "Depth to saturated zone",
+      "index": 1,
+      "component": "Primghar"
+     },
+     {
+      "text": "Shrink-swell",
+      "index": 0.323,
+      "component": "Primghar"
+     }
+    ]
+   },
+   {
+    "key": "roads",
+    "label": "Local roads and streets",
+    "rating": "Very limited",
+    "reasons": [
+     {
+      "text": "Frost action",
+      "index": 1,
+      "component": "Primghar"
+     },
+     {
+      "text": "Low strength",
+      "index": 1,
+      "component": "Primghar"
+     },
+     {
+      "text": "Depth to saturated zone",
+      "index": 1,
+      "component": "Primghar"
+     }
+    ]
+   }
+  ],
+  "septic": {
+   "rating": "Very limited",
+   "reasons": [
+    {
+     "text": "Depth to saturated zone",
+     "index": 1,
+     "component": "Primghar"
+    },
+    {
+     "text": "Slow water movement",
+     "index": 1,
+     "component": "Primghar"
+    }
+   ],
+   "slowestKsat": 0.7,
+   "slowestKsatInHr": 0.1,
+   "slowestLayer": "Ap, 0-8 in (0-20 cm)"
+  },
+  "wall": {
+   "foundation": {
+    "soilId": "fat-clay",
+    "label": "High-plasticity / expansive clay",
+    "uscs": "CH",
+    "horizon": "A, 8-17 in (20-43 cm)",
+    "organic": false
+   },
+   "backfill": {
+    "soilId": "fat-clay",
+    "label": "High-plasticity / expansive clay",
+    "uscs": "CH",
+    "horizon": "A, 8-17 in (20-43 cm)",
+    "organic": false
+   },
+   "shrinkSwell": "high",
+   "maxLep": 6.4,
+   "organicAtBase": false
+  },
+  "notes": [
+   "Shrink-swell is high (linear extensibility 6.4%). Do not use this soil as backfill; bring in clean gravel or crushed stone.",
+   "The water table can rise to 12 in (30 cm) below the surface. Drainage behind the wall is essential.",
+   "Frost action is high. Keep the base below the frost line and the backfill free-draining."
+  ],
+  "boundary": [],
+  "status": "reported"
+ },
+ "calculator": {
+  "backfillSoilId": "fat-clay",
+  "foundationSoilId": "fat-clay",
+  "stateSlug": "iowa",
+  "url": "/?h=4&l=30&b=fat-clay&f=fat-clay&w=segmental&sl=0&sc=0&r=0&sat=0&st=iowa&bs=standard&mu=410180&sq=120+11th+Ave+NE%2C+Sibley%2C+IA+51249"
+ },
+ "retrievedOn": "2026-12-21",
+ "note": "Screening information from the USDA soil survey. It is not a site investigation, a perc test or a geotechnical report, and one point does not describe a whole lot.",
+ "sources": [
+  {
+   "name": "USDA NRCS Soil Data Access (SSURGO)",
+   "url": "https://sdmdataaccess.sc.egov.usda.gov"
+  },
+  {
+   "name": "USDA Web Soil Survey",
+   "url": "https://websoilsurvey.nrcs.usda.gov"
+  },
+  {
+   "name": "U.S. Census Bureau Geocoder",
+   "url": "https://geocoding.geo.census.gov/geocoder/"
+  },
+  {
+   "name": "IBC Table 1610.1, lateral soil loads",
+   "url": "https://codes.iccsafe.org/s/IBC2024P1/chapter-16-structural-design/IBC2024P1-Ch16-Sec1610.1"
+  },
+  {
+   "name": "IBC Table 1806.2, presumptive load-bearing values",
+   "url": "https://codes.iccsafe.org/s/IBC2021P1/chapter-18-soils-and-foundations/IBC2021P1-Ch18-Sec1806.2"
+  }
+ ],
+ "status": "reported",
+ "message": "NRCS maps this point as Primghar silty clay loam, 0 to 2 percent slopes (map unit 91), in the Osceola County, Iowa survey. It is rated very limited for septic tank absorption fields, houses without basements, houses with basements, local roads and streets."
+}

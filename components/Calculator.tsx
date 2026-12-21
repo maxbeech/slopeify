@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { DEFAULT_INPUTS, designWall, type DesignInputs } from "@/lib/design";
-import { decodeInputs, encodeInputs } from "@/lib/calc-url";
+import { decodeInputs, encodeInputs, decodeSoilSource, encodeSoilSource, type SoilSource } from "@/lib/calc-url";
 import { SOILS, FOUNDATION_SOILS } from "@/lib/soil";
 import { WALL_TYPES } from "@/lib/wall";
 import { STATES } from "@/lib/states";
@@ -49,6 +49,8 @@ export default function Calculator({
 }) {
   const [inputs, setInputs] = useState<DesignInputs>({ ...DEFAULT_INPUTS, ...initial });
   const [copied, setCopied] = useState(false);
+  // Set when the soils came from the /soil lookup; cleared as soon as the visitor picks a soil by hand.
+  const [soilSrc, setSoilSrc] = useState<SoilSource | null>(null);
   const usedReported = useRef(false);
 
   // Hydrate from a shared URL once on mount, then keep the URL in sync.
@@ -57,6 +59,7 @@ export default function Calculator({
     const fromUrl = decodeInputs(window.location.search, inputs.stateSlug);
     // eslint-disable-next-line react-hooks/set-state-in-effect
     if (window.location.search) setInputs({ ...fromUrl, ...(lockWallType && initial?.wallTypeId ? { wallTypeId: initial.wallTypeId } : {}) });
+    setSoilSrc(decodeSoilSource(window.location.search));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -67,10 +70,10 @@ export default function Calculator({
   useEffect(() => {
     if (typeof window === "undefined") return;
     const id = window.setTimeout(() => {
-      window.history.replaceState(null, "", `${window.location.pathname}?${encodeInputs(inputs)}`);
+      window.history.replaceState(null, "", `${window.location.pathname}?${encodeInputs(inputs)}${encodeSoilSource(soilSrc)}`);
     }, 300);
     return () => window.clearTimeout(id);
-  }, [inputs]);
+  }, [inputs, soilSrc]);
 
   const result = useMemo(() => designWall(inputs), [inputs]);
   // The free-user step: the first time a visitor changes an input (not the initial render
@@ -125,16 +128,26 @@ export default function Calculator({
         )}
 
         <Field label="Backfill soil (behind the wall)">
-          <select value={inputs.backfillSoilId} onChange={(e) => set("backfillSoilId", e.target.value)} className={selCls} aria-label="Backfill soil">
+          <select value={inputs.backfillSoilId} onChange={(e) => { setSoilSrc(null); set("backfillSoilId", e.target.value); }} className={selCls} aria-label="Backfill soil">
             {SOILS.map((s) => <option key={s.id} value={s.id}>{s.label} ({s.uscs})</option>)}
           </select>
         </Field>
 
         <Field label="Foundation soil (under the base)">
-          <select value={inputs.foundationSoilId} onChange={(e) => set("foundationSoilId", e.target.value)} className={selCls} aria-label="Foundation soil">
+          <select value={inputs.foundationSoilId} onChange={(e) => { setSoilSrc(null); set("foundationSoilId", e.target.value); }} className={selCls} aria-label="Foundation soil">
             {FOUNDATION_SOILS.map((s) => <option key={s.id} value={s.id}>{s.label} ({s.bearing.toLocaleString()} psf)</option>)}
           </select>
         </Field>
+        {soilSrc ? (
+          <p className="-mt-2 text-xs leading-relaxed text-slate-600" data-testid="soil-source">
+            Soils set from the USDA soil survey for <span className="font-medium text-slate-800">{soilSrc.query}</span> (map unit {soilSrc.mukey}).{" "}
+            <Link href={`/soil?q=${encodeURIComponent(soilSrc.query)}`} className="text-emerald-700 underline underline-offset-2">See the soil report</Link>
+          </p>
+        ) : (
+          <p className="-mt-2 text-xs text-slate-500">
+            Not sure what soil you have? <Link href="/soil" className="text-emerald-700 underline underline-offset-2">Look it up by address</Link>
+          </p>
+        )}
 
         <Field label="Backfill slope">
           <select value={inputs.slopeDeg} onChange={(e) => set("slopeDeg", Number(e.target.value))} className={selCls} aria-label="Backfill slope">

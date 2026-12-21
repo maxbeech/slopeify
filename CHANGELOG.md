@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-12-21: Soil and septic report
+
+### Added
+- `/soil`: type a U.S. address or decimal coordinates and get the USDA NRCS soil survey in plain English: map unit and survey date, drainage, depth to water and rock, hydrologic group, the septic drain field rating with NRCS reasons, other building ratings, the main soil's layers, and the USCS soil class for a wall's base and backfill. "Use these soils in the wall calculator" opens the calculator with those soils and the state set, and the calculator says where they came from.
+- `/api/soil` (free, no key, 20 requests per 10 minutes per client, structured errors `bad_input`, `rate_limited`, `upstream_unavailable`, `?sandbox=1`) and `/api/soil/openapi.json` with pricing and sources. Responses cache for a day at the edge. Upstream failures go to Sentry.
+- `lib/soil-survey/`: Soil Data Access and Census geocoder clients with timeouts, retries, caches and a request budget, ported from soilnote and extended with soil layers and the wall soil mapping.
+- Guides: `/blog/web-soil-survey-guide`, `/blog/perc-test`, `/blog/soil-bearing-capacity-by-soil-type`, in a new "Soil and septic" cluster. Section 9 of `docs/seo_geo_content_plan.md` holds the Keyword Planner data, ownership, and the stop and split rules.
+- `test/soil-survey.test.mts` (in `npm test`): replays real NRCS and Census responses recorded on 2026-12-21 (`test/fixtures/soil-real.json`; re-record with `npx tsx scripts/record-soil-fixtures.mts`).
+- "Soil report" in the header and footer, `/soil` in the sitemap, the API in `llms.txt`, and a soil section on `/methodology`.
+
+### Changed
+- `llms.txt` no longer says the site has no public API.
+
 ## 2026-12-16: Calculator call-to-action after the guide intro
 
 ### Changed

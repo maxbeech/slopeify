@@ -203,3 +203,74 @@ Search Console, `sc-domain:slopeify.com`, 90 days. Keyword Planner, US, 12 month
 - "retaining wall repair" (1,900 a month, two rows in section 3) has no guide on the live branch. A repair guide exists on `main` but is not on the branch the site builds from; the sweep notes list this.
 - "retaining wall weep holes" (720, index 10) and "retaining wall drainage pipe" (1,000) have no page of their own.
 - Segmental guide: positions 69 to 92. Retitled, not yet rewritten; revisit in March.
+
+## 9. Soil and septic report (added 2026-12-21)
+
+Source: Google Keyword Planner, United States, average monthly searches for the 12 months to November 2026, pulled 2026-12-21. Raw metrics kept out of the repo. The tool behind this section is `/soil` (USDA NRCS soil survey by address, with a hand-off to the wall calculator) and the free JSON API at `/api/soil`. Plan and assumptions: `docs/soil-report-plan-2026-12-21.md`.
+
+### 9.1 Authority pillars
+
+| Keyword | Monthly searches | Competition index | Owner |
+|---|---|---|---|
+| web soil survey | 27,100 | 0 | /blog/web-soil-survey-guide |
+| usda web soil survey | 3,600 | 0 | /blog/web-soil-survey-guide |
+| nrcs soil survey / nrcs web soil survey | 2,400 each | 0 | /blog/web-soil-survey-guide |
+| usda soil survey / soil survey | 1,900 each | 0 | /blog/web-soil-survey-guide |
+| soilweb | 1,900 | 0 | /soil (named in the guide's comparison) |
+| perc test / percolation test | 9,900 | 5 | /blog/perc-test |
+| soil bearing capacity | 480 | low | /blog/soil-bearing-capacity-by-soil-type |
+
+"web soil survey" is the head term of this cluster and is navigational for most searchers (they want the USDA site). We do not try to outrank the USDA for it; the guide wins the "how do I read it" and "is there a quicker way" share, and links out to the official app.
+
+### 9.2 Zero-click and GEO champions (questions an answer engine quotes)
+
+| Question | Monthly searches | Answer lives in |
+|---|---|---|
+| what is a perc test / perc test meaning | 3,600 / 480 | perc-test, first paragraph and FAQ |
+| how much does a perc test cost / perc test cost | 720 / 1,300 | perc-test, cost table |
+| how to do a perc test | 390 | perc-test |
+| failed perc test | 140 | perc-test, "If the test fails" |
+| what type of soil do i have | 140 | /soil hub |
+| hydrologic soil group | 320 | web-soil-survey-guide |
+| soil bearing capacity chart | 70 | soil-bearing-capacity-by-soil-type, IBC 1806.2 table |
+
+### 9.3 High-intent closers (the tool is the answer)
+
+| Keyword | Monthly searches | Owner |
+|---|---|---|
+| soil map / soil maps | 2,900 | /soil |
+| soil maps usda | 1,300 | /soil |
+| soil survey map | 720 | /soil |
+| soil type map | 480 | /soil |
+| soil report | 590 | /soil |
+| soil map by address | 90 | /soil |
+| soil type by address | 30 | /soil |
+| perc test near me | 1,300 | not targeted: local-service intent, competition 27 |
+
+### 9.4 Hidden gems (low competition, fits the wall calculator)
+
+| Keyword | Monthly searches | Owner or plan |
+|---|---|---|
+| retaining wall backfill | 720 | existing retaining-wall-soil-and-backfill (now links to /soil) |
+| expansive soil / expansive clay soil | 720 | next guide: expansive clay and walls (Dallas Houston Black example) |
+| lateral earth pressure | 480 | next guide, or a section of retaining-wall-engineering-basics |
+| uscs soil classification / unified soil classification system | 2,900 | next guide: USCS classes in plain English |
+| water table map / water table depth | 590 / 170 | later: the report already returns depth to water |
+| geotechnical report / geotechnical report cost | 1,600 / 320 | later: "do I need a geotechnical report" |
+| soil testing for septic systems / soil test for septic | 480 / 170 | perc-test covers it; revisit if it ranks |
+
+### 9.5 Target ownership (one primary keyword per page)
+
+| Primary keyword | Owner |
+|---|---|
+| soil map by address, soil report | /soil |
+| web soil survey | web-soil-survey-guide |
+| perc test | perc-test |
+| soil bearing capacity | soil-bearing-capacity-by-soil-type |
+
+Per-lookup results (`/soil?q=...`) are never indexed: the hub's canonical is `/soil` and lookups add only a query string.
+
+### 9.6 Stop rule and split rule
+
+- **Stop rule.** Published 21 December 2026. On **19 February 2027**, check Search Console for: web soil survey, usda web soil survey, nrcs soil survey, perc test, percolation test, what is a perc test, perc test cost, soil bearing capacity. If none of the three guides has reached the top 30 for its primary term and `/soil` has fewer than 50 organic clicks in the period, stop writing soil content and spend the effort on wall guides.
+- **Split rule.** If, after 60 days, fewer than 10% of sessions with a `soil_lookup` event also have a `soil_to_calculator` or `calculator_used` event, the soil audience is not a wall audience. Plan a standalone soil site rather than more soil pages here.

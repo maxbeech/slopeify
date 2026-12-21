@@ -22,6 +22,10 @@ export type JourneyEvents = {
   purchase_failed: { reason: "unpaid" | "lookup_failed" };
   /** A "find a pro" referral link was clicked. */
   pro_referral_click: { kind: "contractor" | "engineer" };
+  /** A soil lookup finished (any outcome). Feeds the split rule in docs/soil-report-plan-2026-12-21.md. */
+  soil_lookup: { status: string; state: string };
+  /** "Use these soils in the calculator" was pressed: the soil page fed the calculator. */
+  soil_to_calculator: { foundation: string; backfill: string };
 };
 
 export const PRO_REPORT_PRICE_USD = 29;

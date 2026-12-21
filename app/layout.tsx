@@ -31,17 +31,18 @@ function Mark() {
 function Header() {
   return (
     <header className="sticky top-0 z-20 border-b border-slate-200 bg-slate-50/85 backdrop-blur">
-      <div className="mx-auto flex max-w-5xl items-center justify-between px-5 py-3">
+      <div className="mx-auto flex max-w-5xl items-center justify-between gap-2 px-4 py-3 sm:px-5">
         <Link href="/" className="flex items-center gap-2 text-[17px] font-bold tracking-tight text-slate-900">
           <Mark />
           Slope<span className="text-emerald-700">ify</span>
         </Link>
         <nav className="flex items-center gap-1 text-sm font-medium text-slate-600 sm:gap-2">
-          <Link href="/calculators" className="rounded-md px-2.5 py-1.5 hover:bg-slate-100 hover:text-slate-900">Calculators</Link>
+          <Link href="/calculators" className="rounded-md px-2 py-1.5 sm:px-2.5 hover:bg-slate-100 hover:text-slate-900">Calculators</Link>
           <Link href="/states" className="hidden rounded-md px-2.5 py-1.5 hover:bg-slate-100 hover:text-slate-900 sm:inline-block">By state</Link>
-          <Link href="/blog" className="rounded-md px-2.5 py-1.5 hover:bg-slate-100 hover:text-slate-900">Guides</Link>
-          <FeedbackButton variant="pill" label="Feedback" />
-          <Link href="/find-a-pro" className="rounded-lg bg-emerald-700 px-3 py-1.5 text-white hover:bg-emerald-800">Find a pro</Link>
+          <Link href="/soil" className="hidden rounded-md px-2.5 py-1.5 hover:bg-slate-100 hover:text-slate-900 sm:inline-block">Soil report</Link>
+          <Link href="/blog" className="rounded-md px-2 py-1.5 sm:px-2.5 hover:bg-slate-100 hover:text-slate-900">Guides</Link>
+          <span className="hidden sm:inline-flex"><FeedbackButton variant="pill" label="Feedback" /></span>
+          <Link href="/find-a-pro" className="whitespace-nowrap rounded-lg bg-emerald-700 px-2.5 py-1.5 sm:px-3 text-white hover:bg-emerald-800">Find a pro</Link>
         </nav>
       </div>
     </header>
@@ -67,6 +68,7 @@ function Footer() {
             ["Guides", "/blog"],
             ["How it works", "/methodology"],
             ["Permits by state", "/states"],
+            ["Soil report by address", "/soil"],
           ]} />
           <FooterCol title="Get help" links={[
             ["Find a pro", "/find-a-pro"],

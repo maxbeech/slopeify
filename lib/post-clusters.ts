@@ -15,6 +15,19 @@ export interface PostCluster {
 
 export const POST_CLUSTERS: PostCluster[] = [
   {
+    id: "soil",
+    label: "Soil and septic",
+    blurb: "What the USDA soil survey says about your lot, and what it means for a wall or a septic field.",
+    hub: "web-soil-survey-guide",
+    posts: [
+      "web-soil-survey-guide",
+      "perc-test",
+      "soil-bearing-capacity-by-soil-type",
+      "retaining-wall-soil-and-backfill",
+    ],
+    calculators: ["retaining-wall-base-calculator"],
+  },
+  {
     id: "cost",
     label: "Cost and materials",
     blurb: "What a wall costs and how much material it takes.",

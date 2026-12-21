@@ -69,3 +69,24 @@ export function decodeInputs(search: string, fallbackState = DEFAULT_INPUTS.stat
     blockSizeId: pick(p.get("bs"), BLOCK_IDS, DEFAULT_INPUTS.blockSizeId),
   };
 }
+
+// Where the soils came from, when the /soil lookup set them: mu = NRCS map unit key, sq = the query typed.
+// Kept apart from DesignInputs so the engine, the Pro report and share links stay unchanged.
+export interface SoilSource {
+  mukey: string;
+  query: string;
+}
+
+export function decodeSoilSource(search: string): SoilSource | null {
+  const p = new URLSearchParams(search);
+  const mukey = p.get("mu") ?? "";
+  const query = (p.get("sq") ?? "").replace(/[\u0000-\u001f<>]/g, "").replace(/\s+/g, " ").trim().slice(0, 120);
+  if (!/^\d{1,12}$/.test(mukey) || query.length < 3) return null;
+  return { mukey, query };
+}
+
+/** The "&mu=..&sq=.." suffix for a URL that already has a query string, or "" when there is no source. */
+export function encodeSoilSource(src: SoilSource | null): string {
+  if (!src) return "";
+  return `&${new URLSearchParams({ mu: src.mukey, sq: src.query }).toString()}`;
+}

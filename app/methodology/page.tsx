@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { SOILS } from "@/lib/soil";
 
 export const metadata = {
@@ -100,6 +101,19 @@ export default function Methodology() {
         standard references (NAVFAC DM-7.1; Coduto, <em>Foundation Design</em>). They drive the Rankine
         slope/surcharge adjustment and the base friction. Your geotechnical report always governs over
         these defaults.
+      </p>
+
+      <h2 className="mt-8 text-xl font-bold text-slate-900">6. Soils from the USDA soil survey</h2>
+      <p className="mt-2 text-slate-600">
+        The <Link href="/soil" className="underline">soil report</Link> places an address with the U.S. Census
+        Bureau geocoder and reads the USDA NRCS soil survey (SSURGO) through Soil Data Access for the map unit at
+        that point. For the wall it takes the main soil&apos;s representative Unified (USCS) class, the most cautious
+        between 1 and 3 ft down for the soil under the base and between the surface and 4 ft for the backfill,
+        leaving out topsoil and leaf litter. A dual class such as SP-SM takes the more cautious half; organic soils
+        (OL, OH, PT) are flagged and never used as a bearing class. Shrink-swell comes from NRCS linear extensibility
+        (under 3% low, 3 to 6% moderate, 6 to 9% high, over 9% very high). Septic and building ratings are shown
+        as NRCS publishes them, with their reasons. The survey describes typical soil for an area, so it is a screening
+        input, not a site investigation.
       </p>
 
       <h2 className="mt-8 text-xl font-bold text-slate-900">Important limits</h2>

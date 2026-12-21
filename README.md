@@ -23,6 +23,12 @@ permit. Built on **real engineering**, not guesswork.
   selectable SRW block size, scaled by a per-state cost index.
 - **Permit** — the 4-ft rule (IRC R404.1 / IBC §1807.2) plus the surcharge exception.
 
+- **Soil report** (`/soil`, `/api/soil`) — USDA NRCS soil survey (SSURGO via Soil Data
+  Access) for an address or a decimal lat/lon, geocoded by the Census Bureau. Returns the map
+  unit, survey date, main soil's layers, NRCS septic and building ratings with reasons, and the
+  wall soil classes, which carry into the calculator. Code in `lib/soil-survey/`; plan in
+  `docs/soil-report-plan-2026-12-21.md`.
+
 Everything is documented on `/methodology` with the code tables reproduced.
 
 ## Stack
@@ -119,7 +125,10 @@ npm run build
 - Home wall designer + 7 calculator variants (`/calculators/*`)
 - 51 per-state permit & cost pages (`/states/*`)
 - `/find-a-pro` contractor/engineer landing
-- 24 in-depth guides (`/blog/*`), 1,800-2,500 words each, with Article + HowTo + FAQPage
+- `/soil` soil report hub (lookups are `?q=` on the hub and never indexed separately), with a
+  free JSON API at `/api/soil` (no key, 20 requests per 10 minutes per client, `?sandbox=1`
+  returns a recorded real response) described by `/api/soil/openapi.json`
+- 27 in-depth guides (`/blog/*`), 1,800-2,500 words each, with Article + HowTo + FAQPage
   JSON-LD, a table of contents, key-takeaways box, data tables, cited external sources, and a
   calculator call-to-action after the intro and at the end (`components/DesignWallCta.tsx`)
 - `/methodology`, `/pricing`, `/privacy`, `/terms`, sitemap, robots, Organization +

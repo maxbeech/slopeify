@@ -28,7 +28,8 @@ check("links every calculator", CALCULATORS.every((c) => llms.includes(`${SITE.u
 check("links every guide", POSTS.every((p) => llms.includes(`${SITE.url}/blog/${p.slug}`)));
 check("links every state", STATES.every((s) => llms.includes(`${SITE.url}/states/${s.slug}`)));
 check("links methodology and pricing", llms.includes(`${SITE.url}/methodology`) && llms.includes(`${SITE.url}/pricing`));
-check("states it has no public API", llms.includes("no public API"));
+check("describes the free soil API and links its OpenAPI file", llms.includes("free public JSON API") && llms.includes(`${SITE.url}/api/soil/openapi.json`));
+check("links the soil report hub", llms.includes(`${SITE.url}/soil)`));
 check("no link points outside the site", (llms.match(/\]\((https?:\/\/[^)]+)\)/g) ?? []).every((m) => m.startsWith(`](${SITE.url}`)));
 
 console.log("WebSite schema");
