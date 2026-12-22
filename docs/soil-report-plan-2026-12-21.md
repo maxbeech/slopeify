@@ -147,7 +147,14 @@ The calculator URL carries `b`, `f`, `st` plus `mu` (map unit key) and `sq` (the
 - [x] Content plan section, three guides, cluster, sitemap
 - [x] Copy checks, critical review
 - [x] Cheap-model browser E2E, fixes (7 of 8 passed first time; mobile header overflow fixed, it predated this work)
-- [ ] Commit, push to master, check the deploy
+- [x] Commit, push to master, check the deploy
+- [x] Privacy fixes checked on the live site (22 Dec): no address in any GA hit, share link carries only the map unit
+- [x] Redaction ported to the canonical OpenHelm analytics copy; `/privacy` now describes GA and Sentry
+- [x] NeverPrompted on all three guides (22 Dec): no mark detected; style scores 25, 22 and 15 out of 100
+- [x] Sitemap resubmitted; `/soil` and two guides indexed, the bearing capacity guide crawled but not yet indexed
+- [ ] Owner: request indexing for the bearing capacity guide in Search Console if it is still out in a week
+- [ ] Owner: apply the stop and split rules on 19 February 2027
+- [ ] Owner (optional): mark `soil_to_calculator` as a key event in GA4
 
 ## Changes during the build (2026-12-21)
 
