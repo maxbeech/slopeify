@@ -41,5 +41,11 @@ check("page_view path and location are redacted", pv?.page_path === "/soil" && p
 
 check("no address, and no q=, anywhere in the dataLayer", !leaks(sent()), sent());
 
+// The privacy page must keep describing what the site really runs.
+const { readFileSync } = await import("node:fs");
+const policy = readFileSync(new URL("../app/privacy/page.tsx", import.meta.url), "utf8");
+check("privacy page names Google Analytics and Sentry", /Google Analytics/.test(policy) && /Sentry/.test(policy));
+check("privacy page does not deny analytics or cookies", !/do not currently run page analytics|do not set advertising or tracking cookies/.test(policy));
+
 console.log(`\n${pass} passed, ${fail} failed`);
 if (fail) process.exit(1);

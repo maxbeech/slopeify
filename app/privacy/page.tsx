@@ -10,7 +10,7 @@ export default function Privacy() {
   return (
     <article className="max-w-none">
       <h1 className="text-3xl font-extrabold text-slate-900">Privacy policy</h1>
-      <p className="mt-2 text-sm text-slate-500">Last updated July 7, 2026.</p>
+      <p className="mt-2 text-sm text-slate-500">Last updated December 22, 2026.</p>
 
       <p className="mt-6 text-slate-600">
         {SITE.name} ({SITE.domain}) is built so that using the calculator does not require handing over
@@ -20,9 +20,10 @@ export default function Privacy() {
       <h2 className="mt-8 text-xl font-bold text-slate-900">The calculator itself</h2>
       <p className="mt-2 text-slate-600">
         The wall designer runs entirely in your browser. The numbers you enter (height, soil type,
-        surcharge, and so on) are never sent to our servers. There is no account, no login and no
-        database record of your project. If you use &quot;Copy share link,&quot; your inputs are encoded
-        directly into the URL, which only you hold.
+        surcharge, and so on) are not sent to our servers to do the calculation. There is no account, no
+        login and no database record of your project. If you use &quot;Copy share link,&quot; your inputs are
+        written into the link itself. Anyone who opens it sends those inputs as part of the page address,
+        to us and to analytics.
       </p>
 
       <h2 className="mt-8 text-xl font-bold text-slate-900">Soil report lookups</h2>
@@ -37,7 +38,21 @@ export default function Privacy() {
 
       <h2 className="mt-8 text-xl font-bold text-slate-900">Analytics</h2>
       <p className="mt-2 text-slate-600">
-        We do not currently run page analytics on this site. If that changes, we will say so here.
+        We use Google Analytics to see which pages and tools people use. It records page visits and a few
+        actions, such as using the calculator (with the wall type and state), running a soil lookup (with
+        the state and result type), following a pro referral or going through checkout. A purchase is
+        identified only by a one-way code. Addresses and coordinates you look up are stripped out before
+        anything is sent. Google handles this data under its{" "}
+        <a className="underline" href="https://policies.google.com/privacy">privacy policy</a>, and you can
+        block it with Google&apos;s{" "}
+        <a className="underline" href="https://tools.google.com/dlpage/gaoptout">opt-out add-on</a>.
+      </p>
+
+      <h2 className="mt-8 text-xl font-bold text-slate-900">Error reports and feedback</h2>
+      <p className="mt-2 text-slate-600">
+        When something breaks, or when you use &quot;Send feedback&quot;, a report goes to Sentry, our error
+        monitoring service. It holds technical details such as the error, the page and your browser type,
+        plus anything you choose to write or attach. We also sample how long some page loads take.
       </p>
 
       <h2 className="mt-8 text-xl font-bold text-slate-900">Affiliate and referral links</h2>
@@ -71,9 +86,10 @@ export default function Privacy() {
 
       <h2 className="mt-8 text-xl font-bold text-slate-900">Cookies</h2>
       <p className="mt-2 text-slate-600">
-        We do not set advertising or tracking cookies of our own. Third-party links (retailers, payment
-        processor, matching partners) may set their own cookies once you leave {SITE.domain}, governed by
-        their policies.
+        Google Analytics sets cookies (names beginning <code>_ga</code>) to tell one visit from another, and
+        we keep a small note in your browser&apos;s storage to count return visits. We run no ads. Sites you
+        reach through our links (retailers, payment processor, matching partners) may set their own cookies,
+        governed by their policies.
       </p>
 
       <h2 className="mt-8 text-xl font-bold text-slate-900">Your choices</h2>

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-22: Privacy policy matches what the site runs
+
+### Changed
+- `/privacy` said there were no analytics and no tracking cookies, while Google Analytics was live. It now describes Google Analytics (events, `_ga` cookies, opt-out), Sentry error reports and feedback, and what a share link carries.
+- The GA address redaction is now in the canonical OpenHelm analytics copy, so re-running its installer keeps it.
+
 ## 2026-12-21: Soil and septic report
 
 ### Added
@@ -12,7 +18,7 @@
 
 ### Changed
 - `llms.txt` no longer says the site has no public API.
-- Privacy: the address typed on `/soil` is never put in the calculator link (only the NRCS map unit key is; the address waits in this tab's sessionStorage), and `q`, `sq`, `address`, `lat` and `lon` are redacted from everything sent to GA: page views, custom events and gtag's own `page_location`/`page_referrer`, which are now set redacted at init and before every event (`lib/openhelm-analytics.tsx`, a local change to port to the canonical copy; `test/soil-analytics-privacy.test.mts`). `/privacy` explains where a lookup goes.
+- Privacy: the address typed on `/soil` is never put in the calculator link (only the NRCS map unit key is; the address waits in this tab's sessionStorage), and `q`, `sq`, `address`, `lat` and `lon` are redacted from everything sent to GA: page views, custom events and gtag's own `page_location`/`page_referrer`, which are now set redacted at init and before every event (`lib/openhelm-analytics.tsx`, `test/soil-analytics-privacy.test.mts`). `/privacy` explains where a lookup goes.
 - The API's fair-use limit buckets IPv6 clients by /64 and unwraps IPv4-mapped addresses, so rotating addresses inside one allocation does not reset it.
 
 ## 2026-12-16: Calculator call-to-action after the guide intro
