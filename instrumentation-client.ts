@@ -1,5 +1,6 @@
 import * as Sentry from "@sentry/nextjs";
 import { sharedSentryOptions } from "@/lib/sentry-options";
+import { dropClientNoise } from "@/lib/sentry-client-noise";
 
 /**
  * Browser error reporting. Loaded by Next on the client at boot.
@@ -15,6 +16,8 @@ if (dsn) {
   Sentry.init({
     dsn,
     ...shared,
+    // Errors raised by software we do not ship (lib/sentry-client-noise.ts).
+    beforeSend: dropClientNoise(shared.beforeSend),
     // Requests go through our own tunnel route (next.config.ts). Required, not
     // cosmetic: when a feedback report includes a screenshot the browser sends
     // the envelope as a raw ArrayBuffer with NO Content-Type header, and the

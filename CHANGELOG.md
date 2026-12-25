@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-25: Sentry noise
+
+- The `removeChild` and missing `<body>` errors on blog pages come only from the SEBot audit crawler, which strips elements from the page. They are no longer filed when the browser says it is a crawler; a person's browser still reports them. The rules live in `lib/sentry-client-noise.ts`, the copy every product shares (canonical source in `_services`).
+
 ## 2026-12-22: Privacy policy matches what the site runs
 
 ### Changed
